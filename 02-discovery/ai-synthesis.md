@@ -1,16 +1,16 @@
 # AI Synthesis, Product Health & Insights Summary (Module 2)
 
 ## Responses
-- **Moment of misery / red flag #1 (e.g., “user gave up after 3 tries”):** Not build to be used in "reality"
-- **Moment of misery / red flag #2:** No Offline mode
-- **Moment of misery / red flag #3:** Slow and sluggish.
+- **Moment of misery / red flag #1 (e.g., “user gave up after 3 tries”):** Mid-route crash with 40+ stops on Android 12/13, remaining route lost (BUG-2031)
+- **Moment of misery / red flag #2:** Reassignments take 8-15 minutes and send no push notification (BUG-2044)
+- **Moment of misery / red flag #3:** Offline mode does not cache the stop list, blocking rural routes (BUG-2050); marking a stop delivered takes 3 taps across 3 screens (BUG-2055)
 - **Product Health & Insights Summary (Claude's output):** # Product Health & Insights Summary
 
 
 ## Executive Summary
 
 
-The platform's back-office strengths, especially admin reporting, are real and are the reason customers bought it. But the driver-facing experience is undermined by crashes, stale data and an interface that buries core actions. Frontline users are routing around the product with paper manifests, texting and WhatsApp, and this is putting renewals at risk.
+The platform's back-office strengths, especially admin reporting, are real (that they are the main reason customers bought it is an assumption to validate; no cited source supports it). But the driver-facing experience is undermined by crashes, stale data and an interface that buries core actions. Frontline users are routing around the product with paper manifests, texting and WhatsApp, and this is putting renewals at risk.
 
 
 ## Thematic Synthesis
@@ -49,7 +49,7 @@ This is the dominant theme in the qualitative data. Incremental feature accretio
 - **Low:** The onboarding tutorial cannot be re-opened and there is no in-app help. (BUG-2090)
 
 
-### 4. Algorithmic Curation (Route Optimization)
+### 4. Route Optimization Trust
 
 
 The optimizer lacks real-world context, so drivers distrust it and override it daily. That reduces the value of the feature and creates a gap between planned and actual routes.
@@ -74,5 +74,5 @@ GPS pin drift of up to 200m in dense urban areas, causing incorrect "arrived at 
 - **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** Yes, but with more details.
 - **Did it smooth over a critical frustration into a generic bullet point?:** Yes, but it highlights the actual piece of feedback/issues with the exact wording.
 - **Did the AI try to suggest features or a roadmap despite the constraints?:** No
-- **Logic leak / hallucination #1 (e.g., “AI suggested a new search bar feature, roadmap leak”):** Not really
-- **Logic leak / hallucination #2:** Not really
+- **Logic leak / hallucination #1 (e.g., “AI suggested a new search bar feature, roadmap leak”):** Theme heading "4. Algorithmic Curation (Route Optimization)" used StreamLine/Spotlight vocabulary. Corrected to "Route Optimization Trust" (in the output above).
+- **Logic leak / hallucination #2:** The executive summary claimed admin reporting is "the reason customers bought it", which no cited source in the data supports. Corrected to flag it as an assumption to validate (in the output above).
