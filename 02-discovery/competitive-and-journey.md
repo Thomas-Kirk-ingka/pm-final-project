@@ -48,3 +48,17 @@
 1. **Faster than paper:** One tap records the stop → no second tick-off, no text to dispatch.
 2. **Works where paper was the backup:** Saved route and progress → no manifest to carry.
 3. **One shared, current picture:** Status and photos sync → dispatch trusts the board, not a side channel.
+
+## Competitive analysis: the status quo is the competitor
+
+| Option | What it does well | Where it breaks | Why users stay |
+|---|---|---|---|
+| Paper manifest + texts to the dispatcher | Works with no signal and never crashes. Drivers control it. | Double entry, and the dispatcher's board lags (BUG-2072). Nothing is captured in the system. | It is familiar and it works when the app does not (5 of 7 drivers, UXR-06). |
+| WhatsApp group / route screenshots | Instant and already on every phone. Screenshots keep the route visible offline. | Off-platform, so no record in RouteLogic. A screenshot goes stale on reassignment (BUG-2044). | It is faster than waiting for reassignments to reach the app (8-15 min). |
+| Leaner competitor (ASSUMPTION: the brief names none and no features are known) | Assumed to be simpler for everyday work. | Unknown. To validate. | One enterprise account is already evaluating an alternative (UXR-10). |
+| RouteLogic today | Core dispatch is liked (drivers 4.3 CSAT) and admin reporting is a perceived strength. | 3 taps across 3 screens (BUG-2055), crash at 40+ stops (BUG-2031), no offline stop list (BUG-2050). | Contracts, and the Live Dispatch Board (88% driver adoption). |
+| RouteLogic Velocity (target, hypothesis) | One-tap Mark Delivered, a saved route, dependable sync. | To validate in a pilot. | The workaround becomes unnecessary. |
+
+**The breaking point:** 4 of 5 accounts now cite complexity as a churn reason, coordinator NPS is -12, and frontline time lost is 31 min/day. Doing nothing now costs more than switching.
+
+**The strategic gap:** make the workaround unnecessary, by removing the reasons for paper and texts rather than adding features.
