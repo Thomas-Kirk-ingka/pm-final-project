@@ -9,51 +9,49 @@
 - **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline dispatchers and coordinators, and the drivers they coordinate, we will make core actions (Start Route, Mark Delivered) fast and the data dependable, keeping advanced tools out of the way, because frontline workarounds are already eroding trust in the product and putting renewals at risk.
 
 ## Read your data snapshots
-- **Does the funnel data confirm your M2 friction point, or does it tell a different story?:** N/A (StreamLine path)
-- **Do the retention patterns align with the workaround your M2 persona used?:** N/A (StreamLine path)
-- **Does the LTV gap and the content mix confirm the moment of misery your persona described?:** N/A (StreamLine path)
-- **Does the low adoption confirm your persona is burdened by tools they don't use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:**
-  - **It confirms the noise.** Drivers use only 3 features heavily: Live Dispatch Board (88%), Route Optimizer (72%) and Compliance Checklist (64%). Financial Reporting (3%), Shift Scheduling (15%) and AI Predictive ETAs (11%) sit well below 25%. Drivers carry a suite that is mostly not theirs, which matches the "buried under features" part of my hook (BUG-2079, core actions 2-3 levels deep).
-  - **Pivot check.** My driver is highly active in the core features, so the friction is not about unused tools. It is inside the core flow: 3 taps to mark delivered (BUG-2055), crashes (BUG-2031) and no offline cache (BUG-2050). High adoption plus high friction means drivers have no alternative, so they add paper and texts on top. That strengthens the hook. The Compliance Checklist (64%, flagged high friction) may be a second driver friction point that my research did not cover.
-  - **Scheduling at 42% for coordinators.** It does not match my M2 moment of misery, which belongs to the driver (mark delivered, offline). Scheduling is a planning tool, so this is an adoption gap that needs its own check and is not part of the core Velocity bet.
-  - **Caveat.** Adoption shows what people use, not how well it works, so these numbers can't confirm the 3-tap or crash pain on their own.
-- **Does the workflow data match the manual process or hack you documented in M2?:** This data is about coordinators, so it does not directly test my driver persona.
-  - **Mismatch with my M2 hack.** The driver's workaround (paper manifest and texts to the dispatcher) comes from the field: mark delivered (BUG-2055), crashes and no offline cache. None of those steps appear in this workflow. The data is about the desk, not the route.
-  - **What it does explain.** The biggest gaps are Compliance Checks (+11.6 min, 14.6 vs 3.0), Shift Handoff (+6.8) and Daily Report (+6.7). Coordinators are drowning in admin steps, which supports "buried under features" and the pattern behind the workarounds: when the tool is slow, people leave it.
-  - **Pivot check.** The bottleneck in the table (compliance) is not where my driver struggles. The honest read is that it confirms the product is slow for the frontline, but the strongest evidence is coordinator-side. So the dispatcher is the data dependency for the driver-led bet.
-  - **Data check.** The "69% abandon after Route Assignment" line does not match the funnel. Only 23 points are lost after assignment (71% to 48%). 69% is the total drop from 100% to 31% at Shift Handoff. I cite the funnel numbers, not the 69% sentence.
-- **Look at the CSAT heatmap. Which cell most directly maps to your persona's friction? How does the NPS trend justify the urgency of your M1 Problem Hook?:**
-  - **Closest cell: Drivers x Core Dispatch (4.3).** It is green, so it contradicts my story. Mark Delivered, offline and crashes all sit in core dispatch, yet drivers rate it 4.3, and 88% use it. My pain is not "the core is bad" but "the core breaks in the field": weak signal, long routes, crashes at 40+ stops. Drivers like the tool and still don't trust it when it matters. This is an assumption, because the heatmap is an average and does not separate field conditions.
-  - **Where the heatmap is red.** Drivers rate Compliance 2.8, Scheduling 1.9, Reporting 1.1 and AI 2.1. Reporting at 1.1 is barely used (3%), so it is noise, which supports "strip the legacy noise". Compliance is the one red cell where drivers are also heavy users (64%), and coordinators rate it lowest (2.2), so it is the strongest cross-role pain in the data.
-  - **NPS and urgency.** Coordinator NPS went from +18 to -12. Daily time lost went from 9 to 31 minutes (3.4x). Complexity is a churn reason for 4 of 5 accounts, up from 1 of 8. These support the renewal risk in my hook. NPS is coordinator-only, so it backs the dispatcher side more than the driver side.
-  - **Pilot signal.** Route-assign speed is up 34% in the Velocity pilot, an early sign that simplifying core actions works.
-
-## What changed since my hook
-My hook said the pain was "too many features". The data moved it: the core is liked (4.3 driver CSAT, 88% adoption) but breaks in the field (3 taps, crashes at 40+ stops, no offline cache). So the bet is now driver-led, with dispatcher data as the dependency.
-
-Compliance (drivers 2.8, coordinators 2.2, +11.6 min) is the strongest cross-role pain, so it is a candidate for "later". It is not in this bet because my driver evidence (BUG-2055, BUG-2031, BUG-2050) points at the core flow, and I have no qualitative research on compliance yet.
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:**_(not filled in)_
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:**_(not filled in)_
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:**_(not filled in)_
+- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:**
+  - **Mostly noise.** Drivers use three features a lot: Live Dispatch Board (88%), Route Optimizer (72%) and Compliance Checklist (64%). Reporting (3%), Scheduling (15%) and AI ETAs (11%) sit unused. That fits "buried under features" (BUG-2079).
+  - **Not the whole story.** My driver uses the core every day, so unused tools are not the pain. The pain sits inside the core flow. Drivers add paper because they have no other way.
+  - **Scheduling (42%) is a coordinator tool.** It does not match my driver's misery. It needs its own check and is not part of this bet.
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:**
+  - **The desk, not the route.** This data is about coordinators, so it does not test my driver's hack. The biggest gap is Compliance Checks (+11.6 min, 14.6 vs 3.0), then Shift Handoff (+6.8) and Daily Report (+6.7).
+  - **Compliance matters to drivers too.** They use it a lot (64%). It is the one slow step they cannot skip, so I fold it into the bet.
+  - **Data check.** The "69% abandon after Route Assignment" line does not match the funnel. Only 23 points are lost there (71% → 48%). 69% is the whole drop from 100% to 31% at Shift Handoff. I use the funnel numbers.
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:**
+  - **Closest cell: Drivers × Core Dispatch (4.3).** It is green, so it contradicts my first story. Drivers like the core. What is slow and fragile are the must-do steps around each stop. The heatmap is an average, so this is an assumption.
+  - **Compliance is the one weak cell drivers use every day** (64% use, 2.8). Coordinators rate it lowest (2.2). Reporting (1.1) is barely used (3%), so it is plain noise.
+  - **The urgency is real.** Coordinator NPS went from +18 to −12. Time lost went from ~9 to 31 min/day. 4 of 5 accounts cite complexity (up from 1 of 8). NPS is coordinator-only, so it speaks more for dispatch than for drivers.
 
 ## Step 3 · Craft your hypothesis
-- **Persona framing:** Frontline, driver-led, with dispatcher data as the dependency.
-- **Qualitative evidence (from M2):** Marking a stop delivered takes 3 taps across 3 screens (BUG-2055, UXR-01). The app crashes mid-route with 40+ stops (BUG-2031), and offline mode doesn't cache the stop list (BUG-2050). So 5 of 7 drivers carry a paper manifest and text the dispatcher (UXR-06).
-- **Quantitative evidence (from M3):** Frontline time lost to manual workarounds is 31 min/day, up from ~9 (3.4x). Coordinator NPS went from +18 to -12. 4 of 5 accounts now cite complexity as a churn reason, up from 1 of 8. Drivers use the Live Dispatch Board heavily (88%) and rate Core Dispatch 4.3, but rate Compliance 2.8, Scheduling 1.9 and Reporting 1.1. The Velocity pilot raised route-assign speed by 34%.
-- **Persona:** A delivery driver on a 40+ stop route with weak or no signal, who wants to complete each stop quickly and never lose the route. Confirmed: they use the core heavily (88%) and like it (4.3 CSAT). The friction is that it is slow and unreliable in the field.
-- **Problem:** Marking a stop delivered is slow and unreliable on long, low-signal routes, so drivers fall back on paper and texts.
-- **Strategic outcome:** Frontline work moves from paper and texts into the app, and dispatchers get dependable live data. Less lost time and better trust should mean lower churn risk at renewal.
-- **Bet type and AARRR stage:** Optimizing the existing. It maps to AARRR Retention (renewals), with NPS as the Referral signal.
-- **Segment to check:** The 4.3 driver Core Dispatch CSAT is an average that can hide field conditions (weak signal, 40+ stops, Android 12/13 per BUG-2031). I will slice the pilot by those.
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:**Marking a stop delivered takes 3 taps across 3 screens (BUG-2055). The app crashes mid-route at 40+ stops (BUG-2031). Offline mode does not cache the stop list (BUG-2050). Proof photos fail about 35% of the time (BUG-2061). So 5 of 7 drivers keep a paper manifest and text the dispatcher (UXR-06).
+- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:**Driver numbers first: the Compliance Checklist is used by 64% of drivers but rated 2.8 CSAT. Frontline use clusters on three features (Live Dispatch Board 88%, Route Optimizer 72%, Compliance 64%). Why now: 31 min/day lost to workarounds (up from ~9; Snapshot 2 points mainly to compliance checks), coordinator NPS +18 to −12, and 4 of 5 accounts cite complexity (up from 1 of 8).
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:**A delivery driver on a long route of 40+ stops, often with weak or no signal. They like the core (4.3 CSAT, 88% use). The must-do steps around each stop are slow and fragile.
+- **Problem you are solving , one sentence describing the specific friction this initiative removes:**Finishing a stop takes too many slow, fragile steps (delivered, proof photo, compliance checks), so drivers fall back on paper and texts.
+- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:**Optimizing the existing, mapped to AARRR Retention. Drivers finish stops in the app and dispatch gets dependable data. Fewer workarounds mean more trust and less churn risk at renewal.
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:**Stops finished in-app with checks complete: +25% vs pilot baseline (proposed). Supporting: median time to finish a stop. No baseline yet.
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:**Core Dispatch CSAT must not fall below 4.3 (drivers) and 4.1 (coordinators). Compliance records stay complete, to protect the enterprise buyer. Crash rate and photo success are not guardrails, because this bet fixes them.
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:**8 weeks, with at least 4 full weeks of data per pilot driver. Compare pilot and non-pilot cohorts every week. All thresholds are proposed. Scale if +25% and the guardrails hold. Pivot if in-app share rises but minutes lost do not fall. Kill or rethink if under +10% by week 8, or a guardrail breaks.
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:**Based on 3 taps across 3 screens to mark a stop delivered (BUG-2055), 5 of 7 drivers on paper backup, and a compliance checklist used daily (64%) but rated 2.8, I believe that solving the slow, fragile steps to finish a stop for drivers on long, low-signal routes will bring their work back into the app, as measured by a 25% rise (proposed) in stops finished in-app with checks complete. I will protect Core Dispatch CSAT (4.3) and decide go/no-go after an 8-week pilot.
 
-### Metrics
-- **Primary (Input, leading):** Share of stops marked delivered in-app (not via paper or text) on 40+ stop routes. Target: +[X] percentage points, to be set from a pilot baseline.
-- **Supporting (Input):** Median taps and time per delivery.
-- **Output (lagging, watch only):** Time lost per day (31 min today), coordinator NPS (-12 today), renewals / churn.
-- **Guardrails (a line not to cross, no target):** Core Dispatch CSAT (drivers 4.3, coordinators 4.1), crash rate, proof-of-delivery upload success (~35% failing today, BUG-2061).
+## What changed since my hook
+I thought drivers were buried under features. They use three, and like them. What slows them down is the must-do work around each stop.
 
-### Decision window
-A 6-8 week pilot with a few accounts (proposed). All thresholds below are proposed and to be validated.
-- **Scale:** the in-app share rises by the agreed number of percentage points over the pilot baseline and the guardrails hold.
-- **Pivot:** in-app share moves but time lost per day does not.
-- **Kill or rethink:** a guardrail drops, or there is no movement.
+So the bet stays driver-led, with dispatcher data as the dependency. Compliance moves in: drivers use it daily (64%) and rate it 2.8.
 
-### Hypothesis
-Based on drivers needing 3 taps across 3 screens to mark a stop delivered (BUG-2055), crashes at 40+ stops and no offline cache (BUG-2031, BUG-2050), 31 minutes of daily time lost to workarounds (up from ~9) and coordinator NPS falling from +18 to -12, we believe that solving slow, unreliable stop completion on long, low-signal routes for frontline drivers (with dispatcher data as the dependency) will result in work moving from paper and texts into the app, as measured by a +[X] percentage point change (target set from a pilot baseline) in the share of stops marked delivered in-app on 40+ stop routes. I will protect Core Dispatch CSAT, crash rate and proof-of-delivery upload success, and decide to scale, pivot or kill after a 6-8 week pilot.
+## Finalized product hypothesis
+Based on 3 taps across 3 screens to mark a stop delivered (BUG-2055), 5 of 7 drivers on paper backup, and a compliance checklist used daily (64%) but rated 2.8, I believe that solving the slow, fragile steps to finish a stop for drivers on long, low-signal routes will bring their work back into the app, as measured by a 25% rise (proposed) in stops finished in-app with checks complete. I will protect Core Dispatch CSAT (4.3) and decide go/no-go after an 8-week pilot.
+
+## Success metrics
+| Metric | Type | Target | Why it matters |
+|---|---|---|---|
+| Frontline minutes lost to workarounds per day | North-star (output) | 31 to under 15 (proposed). It was ~9 two years ago. | Time lost is what drives complexity churn and the NPS fall. |
+| Stops finished in-app with checks complete | Leading indicator (input) | +25% vs pilot baseline (proposed) | Shows work moving off paper and texts. |
+| Core Dispatch CSAT, compliance record completeness | Guardrail | Not below 4.3 drivers / 4.1 coordinators. Records stay complete. | Protects what drivers like and what the enterprise buyer needs. |
+
+## Assumptions to check
+- Where the checklist sits in the driver's day: at shift start or at each stop.
+- Whether the 3 screens in BUG-2055 include the proof and check steps.
+- There is no baseline yet for in-app share.

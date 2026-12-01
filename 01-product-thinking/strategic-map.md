@@ -150,7 +150,7 @@ Objectives and values separate a loud complaint from a strategic problem (Day 1 
 | Admin / ops lead | "Give me reporting and control across the fleet." | Admin reporting is a perceived strength (problem-hook.md). **Assumption to validate:** it is the main reason customers bought. |
 | Enterprise buyer | "Make sure my teams actually use what I pay for." | UXR-04, UXR-10 (renewal risk, competitor evaluation) |
 
-**Proposed primary persona: the dispatcher / coordinator.** They feel the sync pain directly (BUG-2044, BUG-2072) and absorb the driver pain through calls and texts (problem-hook.md), so serving them also serves drivers. **Assumption to validate:** this holds for the buyer's renewal decision (see tension 2).
+**Primary persona: driver-led, with dispatcher data as the dependency (decided in M3).** The driver feels the pain on the route (BUG-2055, BUG-2031, BUG-2050). The dispatcher needs the driver's data to be on time and right (BUG-2044, BUG-2072). **Assumption to validate:** this holds for the buyer's renewal decision (see tension 2).
 
 ### 2. Key friction points in existing behaviour
 
@@ -222,3 +222,7 @@ The repo contains no pricing or revenue data. Everything here is an **Assumption
 - What did customers buy it for?
 - Who signs the renewal: admin, dispatcher or enterprise buyer?
 - Which features are used, and by which role? (no usage data in the repo)
+
+### Answered by M3 data
+- **Feature use by role (answers the question above, and tension 4).** Frontline use clusters on the dispatch board (88% / 91%), the optimizer (72% / 85%) and the compliance checklist (64% / 77%). Managers use reporting (86%) and rate it 4.5. So we hide by role. We don't remove.
+- **Tension 1.** Keep the checks, but capture them in the same step as Mark Delivered.
