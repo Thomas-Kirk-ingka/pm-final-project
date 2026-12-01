@@ -10,51 +10,105 @@
 
 ## RouteLogic Velocity strategic map
 
-> Draft for review. Grounded only in `02-discovery/ai-synthesis.md`, `01-product-thinking/problem-hook.md` and the README. Anything not backed by those files is marked **Assumption to validate**. Ideas are ranked, not scheduled: this is not a roadmap. No metrics beyond those already in the repo.
+> Grounded only in `02-discovery/ai-synthesis.md`, `01-product-thinking/problem-hook.md` and the README. Anything not backed by those files is marked **Assumption to validate**. Ideas are ranked, not scheduled: this is not a roadmap. No metrics beyond those already in the repo.
+
+![RouteLogic Velocity one-page strategic map](strategic-map.png)
 
 ```mermaid
-flowchart LR
-    A["⚠️ Crisis<br/>Renewals at risk,<br/>competitor evaluating<br/>UXR-04, UXR-10"] --> B["😖 Moment of misery<br/>Paper, texts, WhatsApp<br/>BUG-2055, BUG-2044"]
-    B --> C["🎯 The bet<br/>Fast core actions +<br/>dependable data,<br/>advanced tools out of the way"]
-    C --> D["🛡️ Outcome<br/>Protect renewals<br/>(assumption to validate)"]
+flowchart TB
+  C(["🚚 <b>RouteLogic Velocity</b><br/>Discovery sprint"]):::centre
+
+  subgraph S1["1 · Core jobs to be done"]
+    direction TB
+    J1["🚛 Driver: finish stops fast, never lose the route"]
+    J2["📋 Dispatcher: reassign and trust the board"]
+    J3["🆕 New driver: learn it in a day (UXR-08)"]
+    J4["📦 Warehouse lead: know what is out and what is back<br/><i>Assumption to validate</i>"]
+    J5["📊 Ops and finance: reporting and proof of delivery<br/><i>Assumption to validate</i>"]
+    J6["🏢 Enterprise buyer: teams use what I pay for (UXR-04, UXR-10)"]
+    T1["⚡ Tension: does one-tap delivery clash with enterprise proof-of-delivery and compliance rules?"]:::tension
+  end
+
+  subgraph S2["2 · Friction in today's behaviour → the workaround it causes"]
+    direction TB
+    F1["👆 3 taps to mark delivered → texts the dispatcher (BUG-2055)"]
+    F2["🐌 Route changes land 8-15 min late → WhatsApp group (BUG-2044)"]
+    F3["💥 Crash after ~40 stops → phones the office (BUG-2031)"]
+    F4["📵 Blank route with no signal → morning screenshots (BUG-2050)"]
+    F5["📸 Photo uploads fail silently → retakes three times (BUG-2061)"]
+    F6["📉 Dashboard up to an hour behind → stops trusting the board (BUG-2072)"]
+    F7["🧭 Routing ignores closures → overrides it daily (BUG-2068)"]
+    F8["🗂️ Menus inside menus → paper manifest, just in case (BUG-2079, UXR-08)"]
+    T2["⚡ Tension: the brief blames feature bloat, but the most severe pain is stability and sync. Simplify, fix or both?"]:::tension
+  end
+
+  subgraph S3["3 · Feature ideas: impact vs effort (effort is an assumption)"]
+    direction TB
+    subgraph Q1["Quick wins"]
+      I1["One-tap Mark Delivered"]
+      I2["Surface core actions"]
+    end
+    subgraph Q2["Big bets"]
+      I3["Crash fix"]
+      I4["Offline stop cache"]
+      I5["Reassignment push"]
+      I6["Photo retry queue"]
+      I7["Accurate status board"]
+    end
+    subgraph Q3["Fill-ins"]
+      I8["Re-openable tutorial"]
+      I9["GPS drift handling"]
+    end
+    subgraph Q4["Money pits?"]
+      I10["Saved route overrides"]
+    end
+    T3["⚡ Tension: hide or remove? Hiding protects the power users but keeps the clutter and cost in the code."]:::tension
+  end
+
+  subgraph S4["4 · Monetisation trade-offs (all assumptions)"]
+    direction TB
+    M1["🪶 Lean frontline tier → easier adoption, but splits the product"]
+    M2["🏛️ Enterprise admin tier → protects reporting, keeps the clutter"]
+    M3["👥 Role-based views in one plan → simple and powerful, needs a role model"]
+    T4["⚡ Tension: is Velocity a retention play or a revenue play?"]:::tension
+  end
+
+  subgraph S5["5 · Retention risks and responses"]
+    direction TB
+    R1["📝 Frontline keeps paper and WhatsApp → fix core actions and reliability first"]
+    R2["🔍 Account evaluating an alternative (UXR-10) → prioritise frontline fixes"]
+    R3["🙈 Power users feel features vanish → moved, not removed, via role views<br/><i>Assumption to validate</i>"]
+    T5["⚡ Tension: building around our biggest account could win the renewal but skew the product for everyone else."]:::tension
+  end
+
+  subgraph X["Cross-cutting"]
+    direction TB
+    X1["🏢 Buyer vs user: the C-suite buys power, the frontline needs speed. Whose view is the default?"]:::tension
+  end
+
+  C --> S1 & S2 & S3
+  S1 ~~~ S4
+  S2 ~~~ S5
+  S3 ~~~ X
+  J1 ~~~ J3 ~~~ J5 ~~~ T1
+  J2 ~~~ J4 ~~~ J6
+  F1 ~~~ F3 ~~~ F5 ~~~ F7 ~~~ T2
+  F2 ~~~ F4 ~~~ F6 ~~~ F8
+  M1 ~~~ M2 ~~~ M3 ~~~ T4
+  R1 ~~~ R2 ~~~ R3 ~~~ T5
+
+  classDef centre fill:#f5a623,stroke:#b36b00,color:#000,stroke-width:2px
+  classDef tension fill:#f8c8dc,stroke:#c2185b,color:#000
+  classDef default fill:#fff6c9,stroke:#c9b458,color:#000
+  style S1 fill:#fffbe6,stroke:#c9b458
+  style S2 fill:#fffbe6,stroke:#c9b458
+  style S3 fill:#fffbe6,stroke:#c9b458
+  style S4 fill:#fffbe6,stroke:#c9b458
+  style S5 fill:#fffbe6,stroke:#c9b458
+  style X fill:#fffbe6,stroke:#c9b458
 ```
 
-```mermaid
-mindmap
-  root((🚚 RouteLogic Velocity))
-    🎯 Jobs to be done
-      🚛 Driver: finish stops fast, never lose the route
-      📋 Dispatcher: reassign and trust the board
-      📊 Admin: reporting and control
-      🏢 Buyer: teams actually use it
-    😖 Friction
-      👆 3 taps for Mark Delivered BUG-2055
-      💥 Crash on 40+ stops BUG-2031
-      📵 No offline stop list BUG-2050
-      🐌 Reassign takes 8-15 min BUG-2044
-      📉 Status lag 20-60 min BUG-2072
-    💡 Ideas ranked
-      ⚡ One-tap delivered
-      🔧 Crash and offline fixes
-      🔔 Reassignment push
-      📸 Photo retry queue
-    💰 Commercial paths
-      🪶 Lean frontline tier
-      🏛️ Enterprise admin tier
-      👥 Role-based views
-    ⏳ Renewal risks
-      📝 Paper and WhatsApp workarounds
-      🔍 Competitor evaluation
-      🎓 Slow onboarding
-    ⚖️ Tensions
-      🧩 Simplicity vs enterprise power
-      ⏱️ Speed vs reliability
-      🙈 Hide vs remove
-    🚫 Not now
-      🛠️ New admin features
-      🏷️ Pricing changes
-      🧭 Optimizer changes
-```
+The evidence behind each box (BUG-/UXR- IDs, ratings, assumptions) is in the sections below.
 
 **Effort vs impact (rough positions).** Placed from the qualitative ratings in section 3; effort is an **assumption to validate**, not an estimate. Numbers match the rank column.
 
