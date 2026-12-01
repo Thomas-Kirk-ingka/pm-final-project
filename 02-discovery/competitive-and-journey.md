@@ -12,7 +12,7 @@
 5. After a crash or lost signal, work from paper and call the office.
 - **Core frustration, the exact moment the process feels most “broken”:** Mid-route, with 40+ stops, the app crashes and the remaining route is lost. Offline mode doesn't cache the stop list either, so the driver has nothing to work from (BUG-2031, BUG-2050).
 - **The evidence, a specific quote or behavior from the research that proves this:** 5 of 7 drivers in the focus group keep a paper manifest (UXR-06). Marking a stop delivered takes 3 taps across 3 screens (BUG-2055, UXR-01), and photo uploads fail silently about 35% of the time (BUG-2061).
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://github.com/Thomas-Kirk-ingka/pm-final-project/blob/main/02-discovery/mermaid-diagram.png
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://github.com/Thomas-Kirk-ingka/pm-final-project/blob/main/02-discovery/future-state-journey.png
 
 
 ## Future state journey
@@ -28,10 +28,10 @@
    - **Internal State:** Calm → the whole route is on the phone before signal fades.
    - **Pain Point Addressed:** Blank route offline; core actions buried 2-3 levels deep (BUG-2050, BUG-2079, UXR-06, UXR-11).
    - **Replaces today's hack:** Screenshot the route, print a paper manifest.
-2. **Stage Name: Deliver the Stop** *(the one-tap moment)*
-   - **User Action:** One tap on Mark Delivered → next stop, no extra screens.
+2. **Stage Name: Finish the Stop** *(the one-tap moment)*
+   - **User Action:** One tap saves delivered, proof and checks together → next stop.
    - **Internal State:** In flow → the app keeps pace, so no hand-recording.
-   - **Pain Point Addressed:** 3 taps across 3 screens to mark a stop delivered (BUG-2055, UXR-01).
+   - **Pain Point Addressed:** 3 taps across 3 screens (BUG-2055, UXR-01). Compliance checklist: 64% of drivers use it, rated 2.8 CSAT (M3 data).
    - **Replaces today's hack:** Tick paper, then text the dispatcher "delivered".
 3. **Stage Name: Keep Going Offline**
    - **User Action:** Work through stop 40+ and dead zones → the route is never lost.
@@ -53,12 +53,12 @@
 
 | Option | What it does well | Where it breaks | Why users stay |
 |---|---|---|---|
-| Paper manifest + texts to the dispatcher | Works with no signal and never crashes. Drivers control it. | Double entry, and the dispatcher's board lags (BUG-2072). Nothing is captured in the system. | It is familiar and it works when the app does not (5 of 7 drivers, UXR-06). |
-| WhatsApp group / route screenshots | Instant and already on every phone. Screenshots keep the route visible offline. | Off-platform, so no record in RouteLogic. A screenshot goes stale on reassignment (BUG-2044). | It is faster than waiting for reassignments to reach the app (8-15 min). |
-| Leaner competitor (ASSUMPTION: the brief names none and no features are known) | Assumed to be simpler for everyday work. | Unknown. To validate. | One enterprise account is already evaluating an alternative (UXR-10). |
-| RouteLogic today | Core dispatch is liked (drivers 4.3 CSAT) and admin reporting is a perceived strength. | 3 taps across 3 screens (BUG-2055), crash at 40+ stops (BUG-2031), no offline stop list (BUG-2050). | Contracts, and the Live Dispatch Board (88% driver adoption). |
-| RouteLogic Velocity (target, hypothesis) | One-tap Mark Delivered, a saved route, dependable sync. | To validate in a pilot. | The workaround becomes unnecessary. |
+| Paper manifest + texts to the dispatcher | Works with no signal. Never crashes. The driver is in control. | Everything is written twice. The dispatcher's board runs late (BUG-2072). Nothing lands in the system. | It is familiar, and it works when the app does not (5 of 7 drivers, UXR-06). |
+| WhatsApp group / route screenshots | Quick. Already on every phone. A screenshot keeps the route visible offline. | Nothing is recorded in RouteLogic. A screenshot goes stale when the route changes (BUG-2044). | It beats waiting 8-15 min for a reassignment to reach the app. |
+| Leaner competitor (ASSUMPTION: the brief names none, and no features are known) | Assumed to be simpler for everyday work. | Unknown. To validate. | One enterprise account is already looking at an alternative (UXR-10). |
+| RouteLogic today | Drivers like the core (4.3 CSAT). Admin reporting is a perceived strength. | 3 taps across 3 screens (BUG-2055). Crashes at 40+ stops (BUG-2031). No offline stop list (BUG-2050). Compliance checks are used by 64% of drivers but rated 2.8. | Contracts, and the Live Dispatch Board (88% of drivers use it). |
+| RouteLogic Velocity (target, hypothesis) | One tap finishes a stop: delivered, proof and checks together. The route is saved on the phone. | To validate in a pilot. | The workaround is no longer needed. |
 
-**The breaking point:** 4 of 5 accounts now cite complexity as a churn reason, coordinator NPS is -12, and frontline time lost is 31 min/day. Doing nothing now costs more than switching.
+**The breaking point:** 4 of 5 accounts now cite complexity as a churn reason. Coordinator NPS is -12. Frontline time lost is 31 min/day. Doing nothing now costs more than switching.
 
-**The strategic gap:** make the workaround unnecessary, by removing the reasons for paper and texts rather than adding features.
+**The strategic gap:** make the workaround unnecessary. Remove the reasons for paper and texts. Do not add features.
