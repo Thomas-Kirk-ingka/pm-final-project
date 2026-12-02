@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteLogic Velocity - strategic map</title>
+<style>
+:root{--ink:#1D1D1F;--mut:#6E6E73;--bg:#F2F2F7;--card:#fff;--sep:#C6C6C8;--bt:#0060DF;--grn:#248A3D;--ind:#3634A3;--org:#C93400;--red:#D70015}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;padding:48px 56px 40px;font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.eb{font-size:16px;font-weight:600;color:var(--mut)}
+h1{font-size:56px;font-weight:700;letter-spacing:-.025em;margin:6px 0 8px;line-height:1.1}
+h1 mark{background:none;color:inherit}
+.lead{color:var(--mut);font-size:20px;max-width:1300px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr 1.1fr;gap:24px;margin-top:32px}
+.box{background:var(--card);border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.box h2{font-size:22px;font-weight:600;margin-bottom:12px;display:flex;gap:12px;align-items:center;letter-spacing:-.01em}
+.box h2 i{font-style:normal;background:#007AFF;color:#fff;border-radius:99px;min-width:30px;height:30px;display:grid;place-items:center;font-size:15px;font-weight:600}
+ul{list-style:none}
+li{padding:8px 0;border-top:1px solid var(--sep)}li:first-child{border-top:0}
+li b{font-weight:600}
+.id{white-space:nowrap;color:var(--red);font-weight:600;font-size:14px}
+.a{color:var(--mut);font-style:italic;font-size:15px}
+.fr li{display:grid;grid-template-columns:1.25fr 20px 1fr;gap:8px;align-items:center}
+.fr .ar{color:var(--bt);font-weight:600;text-align:center}
+.fr .hk{color:var(--org);font-weight:600}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qd{border-radius:12px;padding:12px 14px}
+.qd h3{font-size:16px;font-weight:600;margin-bottom:2px}
+.qd small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+.qd li{border:0;padding:2px 0;font-size:16px}
+.qd.w{background:rgba(36,138,61,.12)}.qd.w h3{color:var(--grn)}
+.qd.m{background:rgba(54,52,163,.10)}.qd.m h3{color:var(--ind)}
+.qd.f{background:rgba(201,52,0,.10)}.qd.f h3{color:var(--org)}
+.qd.t{background:rgba(215,0,21,.09)}.qd.t h3{color:var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:24px;margin-top:24px}
+.tn{background:rgba(0,122,255,.08);box-shadow:inset 0 0 0 1px rgba(0,122,255,.45)}
+.tn h2 i{background:var(--bt)}
+.tn li{border-color:rgba(0,96,223,.25)}
+.foot{margin-top:24px;border-top:1px solid var(--sep);padding-top:12px;font-size:15px;color:var(--mut)}
+</style></head><body>
+<div class="eb">Strategic map &middot; Module 1</div>
+<h1>RouteLogic Velocity: <mark>what matters first</mark></h1>
+<p class="lead">Drivers lose time and trust on the route. Dispatchers feel it next. So we fix the core actions first. Ranked, not scheduled.</p>
+
+<div class="grid">
+  <div class="box"><h2><i>1</i>Core jobs</h2><ul>
+    <li><b>Driver:</b> finish stops fast, never lose the route <span class="id">BUG-2055 &middot; BUG-2031</span></li>
+    <li><b>Dispatcher:</b> reassign, trust the board <span class="id">BUG-2044 &middot; BUG-2072</span></li>
+    <li><b>New driver:</b> learn it in a day <span class="id">UXR-08</span></li>
+    <li><b>Enterprise buyer:</b> my teams use what I pay for <span class="id">UXR-04 &middot; UXR-10</span></li>
+    <li><b>Admin and ops:</b> reporting and control <span class="a">Assumption to validate</span></li>
+    <li><b>Warehouse lead:</b> know what is out <span class="a">Assumption to validate</span></li>
+  </ul></div>
+
+  <div class="box"><h2><i>2</i>Friction &rarr; the hack it causes</h2><ul class="fr">
+    <li><span>3 taps to mark delivered <span class="id">BUG-2055</span></span><span class="ar">&rarr;</span><span class="hk">texts the dispatcher</span></li>
+    <li><span>Changes land 8-15 min late <span class="id">BUG-2044</span></span><span class="ar">&rarr;</span><span class="hk">WhatsApp group</span></li>
+    <li><span>Crash near 40+ stops <span class="id">BUG-2031</span></span><span class="ar">&rarr;</span><span class="hk">phones the office</span></li>
+    <li><span>Blank route offline <span class="id">BUG-2050</span></span><span class="ar">&rarr;</span><span class="hk">morning screenshots</span></li>
+    <li><span>Photos fail, ~35% <span class="id">BUG-2061</span></span><span class="ar">&rarr;</span><span class="hk">retakes photos</span></li>
+    <li><span>Board 20-60 min behind <span class="id">BUG-2072</span></span><span class="ar">&rarr;</span><span class="hk">stops trusting it</span></li>
+    <li><span>Routing ignores closures <span class="id">BUG-2068</span></span><span class="ar">&rarr;</span><span class="hk">overrides it daily</span></li>
+    <li><span>Menus in menus <span class="id">BUG-2079 &middot; UXR-08</span></span><span class="ar">&rarr;</span><span class="hk">paper manifest</span></li>
+  </ul></div>
+
+  <div class="box"><h2><i>3</i>Ideas: value vs effort</h2>
+    <p class="a" style="margin-bottom:8px">Effort is an assumption to validate.</p>
+    <div class="q">
+      <div class="qd w"><h3>Quick Win</h3><small>High value, low effort</small><ul><li>1 One-tap Finish stop</li><li>6 Surface core actions</li></ul></div>
+      <div class="qd m"><h3>Major Project</h3><small>High value, high effort</small><ul><li>2 Crash fix</li><li>3 Offline stop cache</li><li>4 Reassignment push</li><li>5 Photo retry queue</li><li>7 Accurate status board</li></ul></div>
+      <div class="qd f"><h3>Fill-In</h3><small>Low value, low effort</small><ul><li>9 Re-openable tutorial</li><li>10 GPS drift handling</li></ul></div>
+      <div class="qd t"><h3>Time Sinker</h3><small>Low value, high effort</small><ul><li>8 Saved route overrides</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="row2">
+  <div class="box"><h2><i>4</i>Ways to charge</h2><p class="a" style="margin-bottom:6px">All assumptions. No pricing data in the repo.</p><ul>
+    <li><b>Lean frontline tier:</b> easier to adopt, splits the product</li>
+    <li><b>Enterprise admin tier:</b> keeps reporting, keeps clutter</li>
+    <li><b>Role-based views, one plan:</b> simple and powerful, needs a role model</li>
+  </ul></div>
+  <div class="box"><h2><i>5</i>Renewal risks</h2><ul>
+    <li><b>Teams keep paper and WhatsApp</b> &rarr; fix core actions and reliability first</li>
+    <li><b>An account is weighing an alternative</b> <span class="id">UXR-10</span> &rarr; frontline fixes first</li>
+    <li><b>Power users feel features vanish</b> &rarr; moved by role, not removed <span class="a">Assumption</span></li>
+  </ul></div>
+  <div class="box tn"><h2><i>!</i>Tensions to debate</h2><ul>
+    <li>Does one tap clash with proof-of-delivery and compliance rules?</li>
+    <li>The brief says clutter. The worst pain is stability and sync. Simplify, fix, or both?</li>
+    <li>Hide or remove? Is Velocity a retention or a revenue play?</li>
+    <li>The buyer wants power. The frontline needs speed. Whose view is the default?</li>
+  </ul></div>
+</div>
+
+<div class="foot">Evidence: BUG-/UXR- IDs and figures come from 02-discovery and 01-product-thinking in this repo. Anything else is marked as an assumption to validate.</div>
+</body></html>

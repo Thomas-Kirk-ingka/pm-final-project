@@ -1,56 +1,54 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>RouteLogic Velocity: one tap to done</title>
 <style>
-:root{--ink:#16302b;--mut:#5f6f6a;--cream:#faf4e6;--yel:#ffd23f;--grn:#1f7a5c;--red:#c4452b;--paper:#fffdf6}
+:root{--ink:#1D1D1F;--mut:#6E6E73;--bg:#F2F2F7;--card:#fff;--sep:#C6C6C8;--blue:#007AFF;--bs:#0A63D8;--bt:#0060DF;--red:#D70015;--grn:#248A3D}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1800px;height:1160px;background:var(--cream);font-family:"Avenir Next","Trebuchet MS",Verdana,sans-serif;color:var(--ink);overflow:hidden;position:relative}
-.top{display:grid;grid-template-columns:1fr 600px;gap:60px;padding:40px 60px 0}
-.eb{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--grn)}
-h1{font-size:54px;white-space:nowrap;line-height:1.04;margin:8px 0 8px;font-weight:900;letter-spacing:-.01em}
-h1 mark{background:linear-gradient(transparent 58%,var(--yel) 58%);color:inherit;padding:0 4px}
-.tag{font-size:26px;font-weight:700;color:var(--grn)}
-.sub{font-size:16px;line-height:1.5;color:var(--mut);margin-top:10px;max-width:980px}
-.who{border-left:6px solid var(--yel);padding:4px 0 4px 20px;font-size:16px;line-height:1.45;align-self:end}
-.who b{display:inline-block;width:92px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--grn)}
-.who div{margin-bottom:6px}
-.track{position:relative;margin:26px 60px 0;height:520px}
-.road{position:absolute;left:-60px;top:130px;width:1800px;height:120px}
-.cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.col{position:relative}
-.hack{position:absolute;top:0;left:0;right:0;transform:rotate(-1.2deg);background:var(--paper);border:1px solid #e2d9bf;padding:10px 14px 12px;font-size:15px;line-height:1.35;box-shadow:2px 3px 0 rgba(0,0,0,.06)}
-.col:nth-child(even) .hack{transform:rotate(1deg)}
-.hack b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
-.hack s{text-decoration-color:var(--red);text-decoration-thickness:1.5px;color:#6b6350}
-.pin{position:absolute;top:140px;left:0;width:78px;height:78px;border-radius:50% 50% 50% 8%;transform:rotate(-45deg);background:var(--grn);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-.pin span{transform:rotate(45deg);color:#fff;font-size:34px;font-weight:900}
-.col.hero .pin{background:var(--yel);width:92px;height:92px;top:128px}
-.col.hero .pin span{color:var(--ink);font-size:40px}
-.body{position:absolute;top:262px;left:0;right:0}
-h2{font-size:28px;line-height:1.1;margin-bottom:10px;font-weight:900}
-.k{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--grn);margin:11px 0 2px}
+body{width:1800px;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;color:var(--ink);padding:48px 60px 40px;-webkit-font-smoothing:antialiased;line-height:1.4}
+.top{display:grid;grid-template-columns:1fr 600px;gap:60px;align-items:end}
+.eb{font-size:16px;font-weight:600;color:var(--mut)}
+h1{font-size:58px;white-space:nowrap;line-height:1.08;margin:6px 0 8px;font-weight:700;letter-spacing:-.025em}
+h1 mark{background:none;color:inherit}
+.tag{font-size:28px;font-weight:600;color:var(--bt);letter-spacing:-.01em}
+.sub{font-size:17px;line-height:1.5;color:var(--mut);margin-top:12px;max-width:1000px}
+.sub b{color:var(--ink);font-weight:600}
+.who{background:var(--card);border-radius:16px;padding:12px 20px;box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:16px}
+.who div{padding:8px 0;border-top:1px solid var(--sep)}.who div:first-child{border-top:0}
+.who b{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.tl{position:relative;margin-top:44px}
+.tl:before{content:"";position:absolute;left:24px;right:0;top:23px;height:2px;background:var(--sep)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.num{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px var(--bg);position:relative}
+.card{margin-top:16px;background:var(--card);border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.06);min-height:540px}
+.hero .card{background:#E8F1FF;box-shadow:inset 0 0 0 1.5px var(--blue)}
+h2{font-size:28px;line-height:1.15;margin-bottom:12px;font-weight:700;letter-spacing:-.015em}
+.pill{display:inline-block;background:rgba(0,122,255,.14);color:var(--bt);font-weight:600;font-size:13px;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.k{font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 2px}
 .k.p{color:var(--red)}
-.body p{font-size:16.5px;line-height:1.38}
-.ids{margin-top:5px;font-size:12.5px;font-weight:800;color:var(--red);letter-spacing:.02em}
-.herobtn{position:absolute;left:50%;top:-76px;transform:translateX(-50%);display:none}
-.heroband{position:absolute;left:0;top:0}
-.pill{display:inline-block;background:var(--yel);color:var(--ink);font-weight:900;font-size:12px;letter-spacing:.1em;padding:3px 10px;border-radius:99px;margin-bottom:6px}
-.col.hero .body{background:#fff3c4;margin:0 -14px;padding:14px 14px 12px;border-radius:14px;top:252px}
-.moment{position:absolute;left:0;right:0;top:790px}
-.adv{margin:0 60px;display:grid;grid-template-columns:230px repeat(3,1fr);gap:28px;align-items:start;position:absolute;left:0;right:0;top:975px}
-.adv h3{font-size:24px;line-height:1.15;font-weight:900}
-.adv h3 small{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-top:4px}
-.a{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.38}
-.a i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--yel);font-style:normal;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
-.a b{display:block;font-size:19px;margin-bottom:2px}
-.btn{margin-top:14px;display:flex;align-items:center;gap:14px}.btn .b{background:var(--ink);color:var(--yel);font-weight:900;font-size:21px;padding:14px 26px;border-radius:99px;box-shadow:0 5px 0 #000 inset,0 4px 0 rgba(0,0,0,.2)}.btn .w{font-size:14px;line-height:1.3;color:var(--mut)}.btn .w s{text-decoration-color:var(--red);text-decoration-thickness:2px}
-.foot{position:absolute;left:60px;right:60px;bottom:22px;font-size:13px;color:var(--mut);line-height:1.4;border-top:2px dashed #d9cfae;padding-top:10px}
+.card p{font-size:17px;line-height:1.4}
+.ids{margin-top:8px;font-size:14px;font-weight:600;color:var(--red)}
+.btn{margin-top:18px;display:flex;align-items:center;gap:14px}
+.btn .b{background:var(--bs);color:#fff;font-weight:600;font-size:19px;min-height:50px;padding:0 26px;border-radius:14px;display:flex;align-items:center;white-space:nowrap}
+.btn .w{font-size:15px;line-height:1.3;color:var(--mut)}.btn .w b{color:var(--ink);font-weight:600}
+s{text-decoration-thickness:1.5px;text-decoration-color:var(--mut)}
+.lists{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;margin-top:32px;align-items:start}
+.lists h3{font-size:22px;font-weight:600;margin:0 0 10px 4px;letter-spacing:-.01em}
+.lists h3 small{display:block;font-size:14px;color:var(--mut);font-weight:400;margin-top:2px}
+.grp{background:var(--card);border-radius:16px;padding:4px 20px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.hk{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--sep);font-size:16px;color:var(--mut)}
+.hk:first-child{border-top:0}
+.hk i{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(0,122,255,.14);color:var(--bt);font-style:normal;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.a{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.4;padding:14px 0;border-top:1px solid var(--sep)}
+.a:first-child{border-top:0}
+.a i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center}
+.a b{display:block;font-size:18px;font-weight:600;margin-bottom:2px}
+.foot{margin-top:28px;font-size:14px;color:var(--mut);line-height:1.45;border-top:1px solid var(--sep);padding-top:12px}
 </style></head><body>
 <div class="top">
  <div>
   <div class="eb">Future state journey &middot; one driver, one long route</div>
-  <h1>RouteLogic Velocity: <mark>one tap to done</mark></h1>
+  <h1>RouteLogic Velocity: one tap to done</h1>
   <div class="tag">Start. Deliver. Next stop.</div>
-  <p class="sub"><b>Strategy:</b> strip out the legacy noise, so the tool is the fastest way to do everyday work. <b>For</b> frontline dispatchers and coordinators, and the drivers they coordinate: fast core actions (Start Route, Mark Delivered), dependable data, advanced tools out of the way. <b>Why now:</b> workarounds are already eroding trust and putting renewals at risk.</p>
+  <p class="sub"><b>Strategy:</b> strip out the legacy noise, so the tool is the fastest way to do everyday work. <b>For</b> drivers on long routes, and the dispatchers who rely on them: fast core actions (Start Route, Finish stop), dependable data, advanced tools out of the way. <b>Why now:</b> workarounds are already eroding trust and putting renewals at risk.</p>
  </div>
  <div class="who">
   <div><b>Driver</b>40+ stops on one route, often weak or no signal.</div>
@@ -59,41 +57,37 @@ h2{font-size:28px;line-height:1.1;margin-bottom:10px;font-weight:900}
  </div>
 </div>
 
-<div class="track">
- <svg class="road" viewBox="0 0 1800 120"><path d="M0 70 C 200 20, 330 110, 520 62 S 880 20, 1010 66 S 1370 110, 1560 62 S 1740 40, 1800 56" fill="none" stroke="#3a4a46" stroke-width="40" stroke-linecap="round"/><path d="M0 70 C 200 20, 330 110, 520 62 S 880 20, 1010 66 S 1370 110, 1560 62 S 1740 40, 1800 56" fill="none" stroke="#faf4e6" stroke-width="4" stroke-dasharray="22 20"/></svg>
- <div class="cols">
-  <div class="col"><div class="hack"><b>Today's hack</b><s>Screenshot the route, print a paper manifest.</s></div>
-   <div class="pin" style="top:150px"><span>1</span></div>
-   <div class="body"><h2>Start Route</h2>
+<div class="tl"><div class="cols">
+  <div class="col"><div class="num">1</div><div class="card"><h2>Start Route</h2>
     <div class="k">User Action</div><p>Tap Start Route &rarr; the stop list is ready and saved.</p>
     <div class="k">Internal State</div><p>Calm &rarr; the whole route is on the phone before signal fades.</p>
     <div class="k p">Pain Point Addressed</div><p>Blank route offline; core actions buried 2-3 levels deep.</p><div class="ids">BUG-2050 &middot; BUG-2079 &middot; UXR-06 &middot; UXR-11</div></div></div>
-  <div class="col hero"><div class="hack"><b>Today's hack</b><s>Tick paper, then text the dispatcher "delivered".</s></div>
-   <div class="pin" style="top:136px"><span>2</span></div>
-   <div class="body"><span class="pill">THE ONE-TAP MOMENT</span><h2>Finish the Stop</h2>
+  <div class="col hero"><div class="num">2</div><div class="card"><span class="pill">The one-tap moment</span><h2>Finish the Stop</h2>
     <div class="k">User Action</div><p>One tap saves delivered, proof and checks &rarr; next stop.</p>
     <div class="k">Internal State</div><p>In flow &rarr; the app keeps pace, so no hand-recording.</p>
-    <div class="k p">Pain Point Addressed</div><p>3 taps across 3 screens; checklist rated 2.8 (64% use it).</p><div class="ids">BUG-2055 &middot; UXR-01</div><div class="btn"><div class="b">&#10003; Mark Delivered</div><div class="w"><b>1 tap, checks in.</b><br><s>3 taps, 3 screens</s></div></div></div></div>
-  <div class="col"><div class="hack"><b>Today's hack</b><s>Work from paper, call the office after a crash.</s></div>
-   <div class="pin" style="top:150px"><span>3</span></div>
-   <div class="body"><h2>Keep Going Offline</h2>
+    <div class="k p">Pain Point Addressed</div><p>3 taps across 3 screens; checklist rated 2.8 (64% use it).</p><div class="ids">BUG-2055 &middot; UXR-01</div><div class="btn"><div class="b">&#10003; Finish stop</div><div class="w"><b>1 screen, checks in.</b><br><s>3 taps, 3 screens</s></div></div></div></div>
+  <div class="col"><div class="num">3</div><div class="card"><h2>Keep Going Offline</h2>
     <div class="k">User Action</div><p>Work through stop 40+ and dead zones &rarr; the route is never lost.</p>
     <div class="k">Internal State</div><p>Trusting &rarr; progress is saved on the phone and resumes after a crash.</p>
     <div class="k p">Pain Point Addressed</div><p>Crash at ~40+ stops loses the route; offline caches nothing.</p><div class="ids">BUG-2031 &middot; BUG-2050 &middot; UXR-03</div></div></div>
-  <div class="col"><div class="hack"><b>Today's hack</b><s>Retake photos, run a WhatsApp group with dispatch.</s></div>
-   <div class="pin" style="top:150px"><span>4</span></div>
-   <div class="body"><h2>Confirm and Stay in Sync</h2>
+  <div class="col"><div class="num">4</div><div class="card"><h2>Confirm and Stay in Sync</h2>
     <div class="k">User Action</div><p>Snap proof photo, move on &rarr; it retries, confirms, dispatch sees it.</p>
     <div class="k">Internal State</div><p>Assured &rarr; driver and dispatcher share the same current route.</p>
     <div class="k p">Pain Point Addressed</div><p>~35% silent photo failures; 8-15 min reassignment lag; 20-60 min status lag.</p><div class="ids">BUG-2061 &middot; BUG-2044 &middot; BUG-2072</div></div></div>
- </div>
-</div>
+</div></div>
 
-<div class="adv">
- <h3>3 advantages<small>over the manual workaround</small></h3>
- <div class="a"><i>1</i><div><b>Faster than paper</b>One tap records the stop &rarr; no second tick-off, no text to dispatch.</div></div>
- <div class="a"><i>2</i><div><b>Works where paper was the backup</b>Saved route and progress &rarr; no manifest to carry.</div></div>
- <div class="a"><i>3</i><div><b>One shared, current picture</b>Status and photos sync &rarr; dispatch trusts the board, not a side channel.</div></div>
+<div class="lists">
+ <div><h3>Today's hack<small>What each step replaces</small></h3><div class="grp">
+  <div class="hk"><i>1</i><s>Screenshot the route, print a paper manifest.</s></div>
+  <div class="hk"><i>2</i><s>Tick paper, then text the dispatcher "delivered".</s></div>
+  <div class="hk"><i>3</i><s>Work from paper, call the office after a crash.</s></div>
+  <div class="hk"><i>4</i><s>Retake photos, run a WhatsApp group with dispatch.</s></div>
+ </div></div>
+ <div><h3>3 advantages<small>over the manual workaround</small></h3><div class="grp">
+  <div class="a"><i>1</i><div><b>Faster than paper</b>One tap records the stop &rarr; no second tick-off, no text to dispatch.</div></div>
+  <div class="a"><i>2</i><div><b>Works where paper was the backup</b>Saved route and progress &rarr; no manifest to carry.</div></div>
+  <div class="a"><i>3</i><div><b>One shared, current picture</b>Status and photos sync &rarr; dispatch trusts the board, not a side channel.</div></div>
+ </div></div>
 </div>
 <div class="foot">Evidence: BUG-/UXR- IDs and figures come from this repo (02-discovery, 01-product-thinking). Future-state behaviours are design intent and hypotheses to validate with drivers and dispatchers, not measured results.</div>
 </body></html>

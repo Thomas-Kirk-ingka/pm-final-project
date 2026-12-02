@@ -14,6 +14,8 @@
 - **The evidence, a specific quote or behavior from the research that proves this:** 5 of 7 drivers in the focus group keep a paper manifest (UXR-06). Marking a stop delivered takes 3 taps across 3 screens (BUG-2055, UXR-01), and photo uploads fail silently about 35% of the time (BUG-2061).
 - **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** https://github.com/Thomas-Kirk-ingka/pm-final-project/blob/main/02-discovery/future-state-journey.png
 
+Live page: https://thomas-kirk-ingka.github.io/pm-final-project/02-discovery/future-state-journey.html
+
 
 ## Future state journey
 

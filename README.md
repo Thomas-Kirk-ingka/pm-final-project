@@ -2,8 +2,6 @@
 
 > My final project for Product School's **Product Management** certification. One product concept, **StreamLine Spotlight** or **RouteLogic Velocity** (or my own initiative), taken from a raw problem to a launch-ready concept across six in-class labs, no homework required.
 
-This is a **template repo**. Click **Use this template → Create a new repository**, name it something like `pm-final-project`, and fill in one folder per module as you go. This is an **individual project**: your work is yours alone.
-
 ---
 
 ## Deliverables at a glance
@@ -16,7 +14,7 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 | 2 | **Competitive Analysis & Journey Map** | M2 | ☑ | `02-discovery/competitive-and-journey.md` |
 | 3 | **Hypothesis & Success Metrics** | M3 | ☑ | `03-analytics/hypothesis-and-metrics.md` |
 | 4 | **Roadmap, PRD & Prototype** | M4 | ☑ | `04-roadmap/roadmap-prd-prototype.md` |
-| 4 | **PRD & Prototype Sprint** | M4 | ☐ | `04-roadmap/prd-and-prototype.md` |
+| 4 | **PRD & Prototype Sprint** | M4 | ☑ | `04-roadmap/prd-and-prototype.md` |
 | 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
 | 6 | **GTM Strategy & Success Dashboard** | M6 | ☐ | `06-launch/gtm-and-dashboard.md` |
 | 6 | **Individual Insights** (reflection) | M6 | ☐ | Filled in on the Final Project Deliverables Builder |
@@ -26,7 +24,16 @@ This is a **template repo**. Click **Use this template → Create a new reposito
 
 _What is your product concept, who is it for, and what's the single bet you're making?_
 
-RouteLogic Velocity is for the frontline dispatchers and drivers at enterprise fleet customers, and our single bet is that restoring the speed and reliability of core actions, while keeping advanced enterprise tools out of the way, will protect renewals.
+RouteLogic Velocity is for drivers on long, low-signal routes, and the dispatchers who rely on their data. Our single bet: finish a stop in one tap, with proof and required checks included. That brings frontline work back into the app and protects renewals.
+
+## See it live
+
+| What | Open it | Code |
+|---|---|---|
+| Strategic map | [Live page](https://thomas-kirk-ingka.github.io/pm-final-project/01-product-thinking/strategic-map.html) | `01-product-thinking/strategic-map.html` |
+| Future state journey | [Live page](https://thomas-kirk-ingka.github.io/pm-final-project/02-discovery/future-state-journey.html) | `02-discovery/future-state-journey.html` |
+| Roadmap (Now / Next / Later, clickable) | [Live page](https://thomas-kirk-ingka.github.io/pm-final-project/04-roadmap/routelogic-velocity-roadmap.html) | `04-roadmap/routelogic-velocity-roadmap.html` |
+| One-tap finish prototype | [Live page](https://thomas-kirk-ingka.github.io/pm-final-project/04-roadmap/prototype/one-tap-finish-prototype.html) | `04-roadmap/prototype/one-tap-finish-prototype.html` |
 
 ___
 
@@ -42,17 +49,24 @@ pm-final-project/
 ├── README.md                              ← this dashboard
 ├── 01-product-thinking/
 │   ├── strategic-map.md                   ← M1 lab 1: strategic discovery map
+│   ├── strategic-map.html / .png          ← the map as a one-pager
 │   └── problem-hook.md                    ← M1 lab 2: problem hook + value prop ★ Deliverable 1
 ├── 02-discovery/
 │   ├── ai-synthesis.md                    ← M2 lab 1: product health & insights summary
-│   └── competitive-and-journey.md         ← M2 lab 2: workaround + journey map ★ Deliverable 2
+│   ├── competitive-and-journey.md         ← M2 lab 2: workaround + journey map ★ Deliverable 2
+│   └── future-state-journey.html / .png   ← the 4-stage future state journey
 ├── 03-analytics/
 │   └── hypothesis-and-metrics.md          ← M3: hypothesis + success metrics ★ Deliverable 3
 ├── 04-roadmap/
 │   ├── roadmap-prd-prototype.md           ← M4 lab 1: roadmap + prioritization ★ Deliverable 4
-│   └── prd-and-prototype.md               ← M4 lab 2: PRD + prototype
+│   ├── routelogic-velocity-roadmap.html   ← clickable roadmap (team, leader and matrix views)
+│   ├── routelogic-velocity-roadmap.png    ← roadmap screenshot (team view)
+│   ├── routelogic-velocity-matrix.png     ← effort vs value matrix screenshot
+│   ├── prd-and-prototype.md               ← M4 lab 2: PRD + prototype
+│   └── prototype/                         ← one-tap finish prototype (HTML, flow PNG, README)
 ├── 05-experimentation/
 │   └── experimentation-plan.md            ← M5: experimentation plan          ★ Deliverable 5
 └── 06-launch/
-    └── gtm-and-dashboard.md               ← M6: GTM plan + success dashboard  ★ Deliverable 6
+    ├── gtm-and-dashboard.md               ← M6: GTM plan + success dashboard  ★ Deliverable 6
+    └── individual-insights.md             ← M6: reflection
 ```
