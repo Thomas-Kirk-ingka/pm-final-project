@@ -1,126 +1,328 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>RouteLogic Velocity: Now / Next / Later</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteLogic Velocity: Now / Next / Later</title>
 <style>
-:root{--ink:#16302b;--mut:#5f6f6a;--cream:#faf4e6;--yel:#ffd23f;--grn:#1f7a5c;--red:#c4452b;--paper:#fffdf6;--line:#e2d9bf}
+:root{--ink:#1D1D1F;--mut:#6E6E73;--bg:#F2F2F7;--card:#fff;--sep:#C6C6C8;--blue:#007AFF;--bt:#0060DF;--bsolid:#0A63D8;--btint:#DCEBFF;--grey:#E5E5EA;--grn:#248A3D;--ind:#3634A3;--org:#C93400;--red:#D70015;--yel:#0A63D8;--paper:#fff;--line:#C6C6C8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1600px;background:var(--cream);font-family:"Avenir Next","Trebuchet MS",Verdana,sans-serif;color:var(--ink);padding:40px 60px 30px}
-.eb{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--grn)}
-h1{font-size:52px;line-height:1.05;margin:8px 0 6px;font-weight:900;letter-spacing:-.01em}
-h1 mark{background:linear-gradient(transparent 58%,var(--yel) 58%);color:inherit;padding:0 4px}
-.tag{font-size:26px;font-weight:700;color:var(--grn)}
-.anchors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:22px 0 18px}
-.anchor{border-left:6px solid var(--yel);padding:2px 0 2px 14px;font-size:14.5px;line-height:1.4}
-.anchor b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--grn);margin-bottom:2px}
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.bar button{font:inherit;font-weight:800;font-size:14px;padding:8px 18px;border-radius:99px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
-.bar button.on{background:var(--ink);color:var(--yel)}
-.bar input{font:inherit;font-size:14px;padding:9px 16px;border-radius:99px;border:2px solid var(--line);background:var(--paper);width:260px;margin-left:auto}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:18px;flex-wrap:wrap;align-items:center}
-.legend span{display:inline-flex;gap:6px;align-items:center}
-.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
-.lane h2{font-size:30px;font-weight:900;line-height:1.1}
-.lane .when{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--grn);margin:2px 0 12px;display:block}
-.lane.now h2:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--yel);margin-right:10px;box-shadow:0 0 0 3px var(--ink)}
-.lane{background:rgba(255,253,246,.55);border:2px dashed var(--line);border-radius:18px;padding:18px}
-.lane.now{background:#fff3c4;border:2px solid var(--yel)}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 15px 14px;margin-bottom:12px;box-shadow:2px 3px 0 rgba(22,48,43,.08)}
-.card .h{display:flex;gap:10px;align-items:baseline}
-.card .id{font-weight:900;font-size:13px;background:var(--ink);color:var(--yel);padding:2px 9px;border-radius:99px;flex:none}
-.card .n{font-weight:900;font-size:17px;line-height:1.2}
-.card .sc{display:flex;gap:8px;align-items:center;margin:8px 0 6px;font-size:12.5px;font-weight:800}
-.card .sc em{white-space:nowrap;font-style:normal;background:#efe6cc;border-radius:6px;padding:2px 8px}
-.q{margin-left:auto;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px;color:#fff;font-weight:900}
-.q.qw{background:var(--grn)}.q.mp{background:var(--ink)}.q.fi{background:#8a7a3a}.q.ts{background:var(--red)}
-.card p{font-size:14.5px;line-height:1.42}
-.card .note{margin-top:7px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
-.cut{margin-top:24px;border:2px dashed var(--red);border-radius:18px;padding:18px;background:rgba(196,69,43,.04)}
-.cut h2{font-size:26px;font-weight:900}
-.cut .when{font-size:13px;font-weight:800;color:var(--red);display:block;margin:2px 0 12px}
-.cut .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.cut .card{margin:0}.cut .n{font-size:15px}.cut .sc{flex-wrap:wrap}.cut .sc em,.cut .q{white-space:nowrap}.cut .q{margin-left:0}
-.cut.dim .card{opacity:.6}
-body.f-cut .lanes{display:none}body.f-cut .cut{opacity:1}body.f-cut .cut .card{opacity:1}
+body{width:100%;max-width:1600px;margin:0 auto;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;color:var(--ink);padding:48px 64px 56px;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+.eb{font-size:15px;font-weight:600;color:var(--mut)}
+h1{font-size:48px;line-height:1.08;margin:8px 0 8px;font-weight:700;letter-spacing:-.022em}
+h1 mark{background:none;color:inherit}
+.tag{font-size:24px;font-weight:600;color:var(--bt);letter-spacing:-.01em}
+.anchors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:32px 0 24px}
+.anchor{background:var(--card);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.4;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.anchor b{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.mix{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:center;margin-bottom:28px}
+.mix h3{font-size:17px;font-weight:600;line-height:1.25}
+.mix h3 small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+.bar70{display:flex;height:56px;border-radius:12px;overflow:hidden;font-size:15px;font-weight:600;gap:2px;background:var(--bg)}
+.bar70 div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;line-height:1.25;white-space:nowrap;overflow:hidden}
+.bar70 .c{width:70%;background:var(--bsolid);color:#fff}.bar70 .a{width:20%;background:var(--ind);color:#fff}.bar70 .x{width:10%;background:var(--grey);color:var(--ink);padding:0 10px}
+.bar70 small{font-weight:400;font-size:12px}
+.ctrl{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.grp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grp>span{font-size:13px;font-weight:600;color:var(--mut);margin-right:4px}
+.ctrl button{min-height:44px;font-weight:500;font-size:15px;padding:0 18px;border-radius:99px;border:1px solid var(--sep);background:var(--card);cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--btint);border-color:var(--blue);color:var(--bt);font-weight:600}
+#views{background:#E3E3E8;border-radius:12px;padding:3px;gap:2px;flex-wrap:nowrap}
+#views>span{padding-left:10px}
+#views button{border:0;background:transparent;border-radius:9px;min-height:38px;padding:0 22px;font-weight:500}
+#views button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.06)}
+.ctrl .th button{font-size:15px;padding:0 16px}
+.ctrl input{min-height:44px;font-size:15px;padding:0 16px 0 40px;border-radius:12px;border:0;background:#E3E3E8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%236E6E73' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E") no-repeat 14px center;width:260px;margin-left:auto}
+.ctrl input::placeholder{color:var(--mut)}
+.legend{display:flex;gap:8px 18px;font-size:13px;color:var(--mut);margin:8px 0 24px;flex-wrap:wrap;align-items:center}
+.legend>span{display:inline-flex;gap:6px;align-items:center}
+.q{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap}
+.q.qw{background:rgba(36,138,61,.14);color:var(--grn)}.q.mp{background:rgba(54,52,163,.12);color:var(--ind)}.q.fi{background:rgba(201,52,0,.12);color:var(--org)}.q.ts{background:rgba(215,0,21,.11);color:var(--red)}.q.te{background:#F2F2F7;color:var(--mut);border:1px dashed #8E8E93;padding:2px 9px}
+.lanes{display:grid;grid-template-columns:1fr 1fr 2.1fr;gap:20px;align-items:start}
+.lane{background:#E9E9EE;border-radius:18px;padding:20px 16px 8px}
+.lane.now{background:#EAF3FF;border:1.5px solid var(--blue)}
+.lane h2{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.018em}
+.lane.now h2:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--blue);margin-right:10px;vertical-align:2px}
+.when{font-size:13px;font-weight:600;color:var(--mut);margin:2px 0 16px;display:block}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sub h3{font-size:17px;font-weight:600;line-height:1.25;margin-bottom:2px}
+.sub .gh small{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
+.card{background:var(--card);border-radius:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.06);overflow:hidden}
+.card .h{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:12px 14px 4px 16px;background:none;border:0;text-align:left;cursor:pointer}
+.card .id{font-weight:600;font-size:12px;background:var(--btint);color:var(--bt);padding:2px 9px;border-radius:99px;flex:none}
+.card .n{font-weight:600;font-size:17px;line-height:1.25;flex:1}
+.card .chev{flex:none;font-weight:400;font-size:24px;color:var(--bt);width:20px;text-align:center;transition:transform .15s}
+.card .in{padding:0 16px 16px}
+.tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 8px;font-size:12px;font-weight:600}
+.tags em{font-style:normal;background:var(--bg);color:var(--ink);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tags .th{background:rgba(0,122,255,.1);color:var(--bt);border-radius:99px;padding:3px 10px}
+.card p.why{font-size:15px;line-height:1.4}
+.card .mv{margin-top:8px;font-size:14px;line-height:1.4}
+.card .mv b,.card .wn b{color:var(--mut);font-weight:600}
+.card .wn{margin-top:4px;font-size:14px;color:var(--ink)}
+.card .note{margin-top:10px;font-size:13px;color:var(--mut);border-top:1px solid var(--sep);padding-top:8px}
+.detail{display:none;margin-top:10px;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.4}
+.detail b{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:8px}
+.detail b:first-child{margin-top:0}
+.card.open .detail{display:block}
+.card.open .chev{transform:rotate(45deg)}
+.nd{margin-top:24px;border:1px solid rgba(215,0,21,.28);border-radius:18px;padding:20px;background:rgba(215,0,21,.05);display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:20px;align-items:start}
+.nd h2{font-size:28px;font-weight:700;letter-spacing:-.018em}
+.nd .when{color:var(--red)}
+.nd p.sayno{font-size:15px;line-height:1.45}
+.nd .card{margin:0}
 .hide{display:none!important}
-.empty{display:none;font-size:15px;color:var(--mut);padding:14px 0}
-.foot{margin-top:22px;border-top:2px dashed #d9cfae;padding-top:10px;font-size:13px;color:var(--mut);line-height:1.5}
+.empty{display:none;font-size:17px;color:var(--mut);padding:16px 0}
+.foot{margin-top:32px;border-top:1px solid var(--sep);padding-top:14px;font-size:13px;color:var(--mut);line-height:1.55}
+.foot b{color:var(--ink);font-weight:600}
+body.v-leader .sc,body.v-leader .card .id,body.v-leader .why,body.v-leader .note,body.v-leader .detail,body.v-leader .chev,body.v-leader #legend{display:none}
+body.v-leader .card .n{font-size:20px}
+body.v-leader .card .mv{font-size:16px}
+body.v-leader .card .h{cursor:default;padding-top:14px}
+#matrix{display:none}
+body.v-matrix #team{display:none}
+body.v-matrix #matrix{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.mgrid{position:relative;padding:0 0 36px 36px}
+.mg{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,minmax(112px,auto));border:1px solid var(--sep);border-radius:16px;overflow:hidden;background:#fff}
+.cell{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:6px;border-right:1px solid rgba(60,60,67,.12);border-bottom:1px solid rgba(60,60,67,.12);background:var(--card)}
+.cell.qw{background:#E6F4EA}.cell.mp{background:#ECEBF9}.cell.fi{background:#FDEEE2}.cell.ts{background:#FBE7E9}
+.cell.ve2{border-right:1px solid #8E8E93}.cell.rv4{border-bottom:1px solid #8E8E93}
+.qlab{pointer-events:none;align-self:start;padding:10px 12px;font-size:15px;font-weight:600;line-height:1.25}
+.qlab small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.chip{display:block;width:100%;min-height:44px;text-align:left;padding:5px 12px;border-radius:10px;border:1px solid var(--sep);background:var(--card);cursor:pointer;font-size:13px;line-height:1.2;font-weight:500;position:relative;z-index:1;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.chip b{font-weight:700;margin-right:5px}
+.chip.now{background:var(--bsolid);border-color:var(--bsolid);color:#fff}.chip.next{background:var(--btint);border-color:var(--blue);color:#0B3C86}.chip.later{background:var(--card)}.chip.no{border-color:rgba(215,0,21,.35);color:var(--red);background:#FFF5F6}
+.chip[aria-pressed=true]{box-shadow:0 0 0 3px rgba(0,122,255,.45)}
+.chip.dim{opacity:.25}
+.axisx{position:absolute;left:36px;right:0;bottom:0;text-align:center;font-size:13px;font-weight:600;color:var(--mut)}
+.axisy{position:absolute;left:0;top:0;bottom:36px;width:30px;display:flex;align-items:center;justify-content:center}
+.axisy span{transform:rotate(-90deg);white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut)}
+.side h3{font-size:20px;font-weight:600;margin-bottom:10px}
+.guide{list-style:none;margin-bottom:20px;background:var(--card);border-radius:14px;padding:4px 14px}
+.guide li{display:grid;grid-template-columns:132px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.35;padding:10px 0;border-top:1px solid var(--sep)}
+.guide li:first-child{border-top:0}
+.mdetail{background:var(--card);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.45;min-height:220px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.mdetail h4{font-size:19px;font-weight:600;line-height:1.25;margin:10px 0 6px}
+.mdetail b{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:10px}
+.mkey{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:10px 0 0 36px;color:var(--mut);align-items:center}
+.mkey i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--sep);vertical-align:-2px;margin-right:6px}
 </style></head><body>
+<header>
 <div class="eb">Roadmap &middot; one driver, one long route</div>
 <h1>RouteLogic Velocity: <mark>Now / Next / Later</mark></h1>
 <div class="tag">Finish a stop in one tap.</div>
+</header>
 
 <div class="anchors">
  <div class="anchor"><b>Persona</b>Driver on a long route. 40+ stops, weak or no signal.</div>
  <div class="anchor"><b>Primary metric</b>Stops finished in-app with checks complete, +25% (proposed).</div>
  <div class="anchor"><b>Guardrail</b>Core Dispatch CSAT not below 4.3 drivers / 4.1 coordinators. Compliance and proof records stay complete.</div>
- <div class="anchor"><b>Pilot</b>2 engineers + 1 designer + 1 CS lead, 4 weeks, 3 accounts. Decision after an 8-week measurement window.</div>
+ <div class="anchor"><b>Pilot</b>2 engineers + 1 designer + 1 CS lead, 4 weeks, 3 accounts (proposed).</div>
 </div>
 
-<div class="bar" id="bar">
- <button data-f="all" class="on">All</button>
- <button data-f="now">Now</button>
- <button data-f="next">Next</button>
- <button data-f="later">Later</button>
- <button data-f="cut">Cut list</button>
- <input id="s" type="search" placeholder="Search ID, name or reason" aria-label="Search">
+<div class="mix">
+ <h3>Where the effort goes<small>70 / 20 / 10 split (proposed)</small></h3>
+ <div class="bar70" role="img" aria-label="70 percent core, 20 percent adjacent, 10 percent explore">
+  <div class="c">70% core<small>B11a, B11b, B1</small></div>
+  <div class="a">20% adjacent<small>B3</small></div>
+  <div class="x">10%<small>explore</small></div>
+ </div>
 </div>
-<div class="legend">Badge = Value / Effort rule:
+
+<div class="ctrl">
+ <div class="grp" id="views"><span>View</span>
+  <button data-v="team" aria-pressed="true">Team</button>
+  <button data-v="leader" aria-pressed="false">Leader</button>
+  <button data-v="matrix" aria-pressed="false">Matrix</button>
+ </div>
+ <div class="grp" id="lanef"><span>Lane</span>
+  <button data-f="all" aria-pressed="true">All</button>
+  <button data-f="now" aria-pressed="false">Now</button>
+  <button data-f="next" aria-pressed="false">Next</button>
+  <button data-f="later" aria-pressed="false">Later</button>
+  <button data-f="no" aria-pressed="false">Not doing</button>
+ </div>
+ <input id="s" type="search" placeholder="Search ID, name or reason" aria-label="Search the roadmap">
+</div>
+<div class="ctrl">
+ <div class="grp th" id="themef"><span>Theme</span>
+  <button data-t="all" aria-pressed="true">All themes</button>
+  <button data-t="Finish fast" aria-pressed="false">Finish fast</button>
+  <button data-t="Never lose the route" aria-pressed="false">Never lose the route</button>
+  <button data-t="Dispatcher in sync" aria-pressed="false">Dispatcher in sync</button>
+  <button data-t="Learn cheaply" aria-pressed="false">Learn cheaply</button>
+  <button data-t="Not in this bet" aria-pressed="false">Not in this bet</button>
+ </div>
+</div>
+<div class="legend" id="legend">Badge = Value / Effort rule:
  <span><span class="q qw">Quick Win</span> V4+ and E2 or less</span>
  <span><span class="q mp">Major Project</span> V4+ and E3+</span>
  <span><span class="q fi">Fill-In</span> V3 or less, E2 or less</span>
  <span><span class="q ts">Time Sinker</span> V3 or less, E3+</span>
+ <span><span class="q te">Test</span> small test, not scored</span>
 </div>
 
-<div class="lanes" id="lanes"></div>
-<div class="empty" id="empty">Nothing matches. Try another word.</div>
+<main id="team">
+ <div class="lanes" id="lanes"></div>
+ <div class="empty" id="empty">Nothing matches. Try another word.</div>
+ <section class="nd" id="nd" aria-label="Not doing">
+  <div><h2>Not doing</h2><span class="when">The no we protect</span>
+   <p class="sayno">Two ideas we say no to, so the one-tap bet stays small. Desk and Sales features are protected from scope. Reporting stays, and we hide it by role. We don't rebuild it.</p></div>
+  <div id="nd1"></div><div id="nd2"></div>
+ </section>
+</main>
 
-<div class="cut dim" id="cut">
- <h2>Cut list</h2><span class="when">The no we protect. Five ideas we say no to, so the one-tap bet stays small.</span>
- <div class="grid" id="cutgrid"></div>
-</div>
+<section id="matrix" aria-label="Effort versus value matrix">
+ <div>
+  <div class="mgrid">
+   <div class="axisy"><span>Value (higher is better) &rarr;</span></div>
+   <div class="mg" id="mg"></div>
+   <div class="axisx">Effort (lower is easier) &rarr;</div>
+  </div>
+  <div class="mkey"><span><i style="background:var(--bsolid);border-color:var(--bsolid)"></i>Now</span><span><i style="background:var(--btint);border-color:var(--blue)"></i>Next</span><span><i style="background:var(--paper)"></i>Later</span><span><i style="background:#FFF5F6;border-color:rgba(215,0,21,.35)"></i>Not doing</span><span>The B6 fake door has no score, so it is not on the grid.</span></div>
+ </div>
+ <aside class="side">
+  <h3>What each corner means</h3>
+  <ul class="guide">
+   <li><span class="q qw">Quick Win</span><span><b>Now:</b> build first. High value, low effort.</span></li>
+   <li><span class="q mp">Major Project</span><span><b>Next:</b> the big bets. B11 is one, so we cut it into two slices and start slice 1 now.</span></li>
+   <li><span class="q fi">Fill-In</span><span><b>Later:</b> spare capacity. B3 is the exception, kept in Next on purpose.</span></li>
+   <li><span class="q ts">Time Sinker</span><span><b>Defer or kill.</b> Low value, high effort.</span></li>
+  </ul>
+  <h3>Pick an item</h3>
+  <div class="mdetail" id="mdetail" aria-live="polite"></div>
+ </aside>
+</section>
 
-<div class="foot">Scores are proposed. The 25% target and the in-app baseline are proposed and not yet validated. Changes vs the AI baseline: B1 effort 3 to 2, B3 value 2 to 3, B6 value 3 to 2. Figures and BUG-/UXR- IDs come from this repo.</div>
+<div class="foot"><b>Last reviewed: 2 December 2026 &middot; Next review: after pilot week 4.</b> Scores are proposed. The 25% target and the in-app baseline are proposed and not yet validated. Changes vs the AI baseline: B1 effort 3 to 2, B3 value 2 to 3, B6 value 3 to 2. The B6 fake door is a small test: it counts taps on an entry point and builds nothing. A tap shows interest, not proof it helps, so it needs a follow-up with drivers. Figures and BUG-/UXR- IDs come from this repo.</div>
 
 <script>
-var Q=function(v,e){return v>=4?(e<=2?["qw","Quick Win"]:["mp","Major Project"]):(e<=2?["fi","Fill-In"]:["ts","Time Sinker"])};
-var L={now:["Now","Weeks 1-4 &middot; pilot, 3 accounts"],next:["Next","Weeks 5-8"],later:["Later","After the decision"]};
+var Q=function(v,e){if(v==null)return["te","Test"];return v>=4?(e<=2?["qw","Quick Win"]:["mp","Major Project"]):(e<=2?["fi","Fill-In"]:["ts","Time Sinker"])};
+var ACT={qw:"Now: build first",mp:"Next: the big bets",fi:"Later: spare capacity",ts:"Defer or kill",te:"A small test, not a build"};
+var LN={now:"Now",next:"Next",later:"Later",no:"Not doing"};
 var D=[
-["now","B11a","One-Tap Finish a Stop, first slice",5,4,"One tap saves delivered, proof photo and required checks together. Replaces 3 taps across 3 screens (BUG-2055). Moves the primary metric directly. V5/E4 is for the whole feature; the first slice is scoped to fit the pilot.","Pilot prototype feature."],
-["now","B1","One-Click Compliance Checklist",4,2,"The checklist exists. Drivers use it daily (64%) but rate it 2.8. Pre-filling a form is smaller than a new flow.","If capacity is tight, build B1's pre-fill inside B11a."],
-["next","B11b","One-Tap Finish a Stop, second slice: offline list + photo retry",5,4,"Fixes BUG-2050 (offline does not cache the stop list) and BUG-2061 (~35% of photo uploads fail silently). The crash at 40+ stops (BUG-2031) is tracked here too.",""],
-["next","B3","Shift Handoff Wizard",3,2,"Handoff is the second-biggest time gap (11.3 vs 4.5 min, +6.8). The funnel drops 48% to 31% there. Not a 5: it does not move the driver metric.","Fill-In by the rule. Kept in Next on purpose: dispatcher data is the dependency for our bet."],
-["later","B6","Driver Alert Notifications",2,3,"The measured pain is dispatcher-side reassignment lag (BUG-2044). Alerts do not make a driver finish a stop in-app.",""],
-["later","B9","Compliance Audit Trail Export",2,3,"Helps audits after the stop, not in-app completion. Supports the compliance-records guardrail for the enterprise buyer.",""],
-["later","B2","Smart Daily Report Auto-Fill",2,4,"Reports are not the stop-completion bottleneck. AI-filled compliance data risks incomplete records.",""],
-["cut","B4","Mobile-First Coordinator Dashboard",2,4,"B11 gives the driver the same two-tap promise.",""],
-["cut","B5","Step Progress Indicator",2,1,"Cheap, but it does not make finishing faster. Fold it into the B11 design.",""],
-["cut","B7","Contextual AI ETA Display",1,2,"11% adoption. No link to stops finished with checks.",""],
-["cut","B8","Fleet Analytics Manager View",1,4,"Sales-driven. Managers already rate Reporting 4.5 (86% use). Keep it, hide by role, do not rebuild.",""],
-["cut","B10","In-App Coordinator Training",1,2,"The misery is the driver's, not the new coordinator's.",""]
+{id:"B11a",s:"One-tap finish",name:"One-Tap Finish a Stop, first slice",lane:"now",th:"Finish fast",v:5,e:4,w:"Weeks 1-4, pilot with 3 accounts",
+ why:"One tap saves delivered, proof photo and required checks together. No signal? It is saved on the phone and sent later, photo included (BUG-2061). Replaces 3 taps across 3 screens (BUG-2055).",
+ mv:"Stops finished in-app with checks complete (primary metric).",
+ note:"V5/E4 is for the whole feature. The first slice is scoped to fit the pilot.",
+ ev:"BUG-2055 and UXR-01: marking delivered takes 3 taps across 3 screens. 5 of 7 drivers keep a paper manifest (UXR-06).",ai:"No change. AI said V5/E4."},
+{id:"B1",s:"Compliance checklist",name:"One-Click Compliance Checklist",lane:"now",th:"Finish fast",v:4,e:2,w:"Weeks 1-4, pilot with 3 accounts",
+ why:"The checklist exists. Drivers use it daily (64%) but rate it 2.8. Pre-filling a form is smaller than a new flow.",
+ mv:"The checks-complete half of the primary metric.",
+ note:"If capacity is tight, B1 moves to Next first.",
+ ev:"Compliance checklist: 64% of drivers use it, CSAT 2.8 (M3 data).",ai:"Effort 3 to 2 (Major Project became Quick Win). It is a pre-fill on a checklist drivers already use."},
+{id:"B11b",s:"Offline list + crash fix",name:"One-Tap Finish a Stop, second slice: offline stop list + crash fix",lane:"next",th:"Never lose the route",v:5,e:4,w:"Weeks 5-8",
+ why:"Fixes BUG-2050 (offline does not cache the stop list) and BUG-2031 (crash at 40+ stops).",
+ mv:"Stops finished in-app: fewer reasons to go back to paper.",
+ note:"",
+ ev:"BUG-2050, BUG-2031. 5 of 7 drivers keep paper because the app is not dependable on the route.",ai:"No change. AI said V5/E4. We cut the feature into two slices."},
+{id:"B3",s:"Shift handoff",name:"Shift Handoff Wizard",lane:"next",th:"Dispatcher in sync",v:3,e:2,w:"Weeks 5-8",
+ why:"Handoff is the second-biggest time gap (11.3 vs 4.5 min, +6.8). The funnel drops 48% to 31% there.",
+ mv:"Dispatcher data, the dependency for our bet. It does not move the driver metric, so it is not a 5.",
+ note:"Fill-In by the rule. Kept in Next on purpose: dispatcher data is the dependency.",
+ ev:"Handoff takes 11.3 vs 4.5 min (+6.8). The funnel drops from 48% to 31% (M3 data).",ai:"Value 2 to 3. Easy to miss if you only look at the driver."},
+{id:"B6 test",s:"B6 fake door",name:"Driver Alerts fake door",lane:"next",th:"Learn cheaply",v:null,e:null,w:"Weeks 5-8, small test",
+ why:"A small entry point that counts taps. No alert feature is built. It sits off the finish-a-stop screen, so it can't touch the pilot metric.",
+ mv:"Learning only. It moves no metric.",
+ note:"A tap shows interest, not proof it helps. Follow up with drivers.",
+ ev:"The measured pain is dispatcher-side reassignment lag (BUG-2044). The test tells us if drivers want alerts at all.",ai:"New item. Not scored, because it is a test, not a build."},
+{id:"B5",s:"Step progress",name:"Step Progress Indicator",lane:"later",grp:"spare",th:"Finish fast",v:2,e:1,w:"Spare capacity",
+ why:"Cheap, but it does not make finishing faster. Fold it into B11 when there is room.",
+ mv:"Nothing we measure yet.",note:"",
+ ev:"A tiny build. It makes a flow clearer, not faster.",ai:"No change. AI said V2/E1."},
+{id:"B7",s:"AI ETA display",name:"Contextual AI ETA Display",lane:"later",grp:"spare",th:"Not in this bet",v:1,e:2,w:"Spare capacity",
+ why:"11% adoption. No link to stops finished with checks.",
+ mv:"Nothing we measure.",note:"",
+ ev:"Low adoption (11%).",ai:"No change. AI said V1/E2."},
+{id:"B10",s:"Coordinator training",name:"In-App Coordinator Training",lane:"later",grp:"spare",th:"Not in this bet",v:1,e:2,w:"Spare capacity",
+ why:"The misery is the driver's, not the new coordinator's.",
+ mv:"Nothing we measure.",note:"",
+ ev:"Training is real, but our bet is the driver's finish.",ai:"No change. AI said V1/E2."},
+{id:"B6",s:"Driver alerts",name:"Driver Alert Notifications",lane:"later",grp:"deferred",th:"Dispatcher in sync",v:2,e:3,w:"Deferred",
+ why:"The measured pain is dispatcher-side reassignment lag (BUG-2044). Alerts do not make a driver finish a stop in-app.",
+ mv:"Reassignment lag, not our driver metric.",note:"We test interest first with the fake door in Next.",
+ ev:"BUG-2044: reassignments take 8-15 min and send no push.",ai:"Value 3 to 2. The pain is on the dispatcher side."},
+{id:"B9",s:"Audit export",name:"Compliance Audit Trail Export",lane:"later",grp:"deferred",th:"Not in this bet",v:2,e:3,w:"Deferred",
+ why:"Helps audits after the stop, not in-app completion. It does support the compliance-records guardrail.",
+ mv:"Supports the compliance-records guardrail.",note:"",
+ ev:"It helps audits, not a driver finishing a stop.",ai:"No change. AI said V2/E3."},
+{id:"B2",s:"Daily report",name:"Smart Daily Report Auto-Fill",lane:"later",grp:"deferred",th:"Not in this bet",v:2,e:4,w:"Deferred",
+ why:"Reports are not the stop-completion bottleneck. AI-filled compliance data risks incomplete records.",
+ mv:"Nothing we measure. It could put the records guardrail at risk.",note:"",
+ ev:"A desk task, not the stop-completion bottleneck.",ai:"No change. AI said V2/E4."},
+{id:"B4",s:"Coordinator dashboard",name:"Mobile-First Coordinator Dashboard",lane:"no",th:"Not in this bet",v:2,e:4,w:"Not doing",
+ why:"A coordinator tool, not the driver's finish. It does not help a driver finish a stop.",
+ mv:"Nothing on the driver metric.",note:"",
+ ev:"It is a desk tool. Our bet starts with the driver on the route.",ai:"No change. AI said V2/E4."},
+{id:"B8",s:"Fleet analytics",name:"Fleet Analytics Manager View",lane:"no",th:"Not in this bet",v:1,e:4,w:"Not doing",
+ why:"Sales-driven. Managers already rate Reporting 4.5 (86% use). Keep it, hide it by role, don't rebuild.",
+ mv:"Nothing on the driver metric. Reporting stays, hidden by role.",note:"",
+ ev:"Reporting: 4.5 CSAT, 86% use for managers.",ai:"No change. AI said V1/E4."}
 ];
-function card(d){var q=Q(d[3],d[4]);
- return '<div class="card" data-l="'+d[0]+'" data-t="'+(d[1]+' '+d[2]+' '+d[5]+' '+d[6]).toLowerCase().replace(/"/g,'')+'"><div class="h"><span class="id">'+d[1]+'</span><span class="n">'+d[2]+'</span></div><div class="sc"><em>Value '+d[3]+'</em><em>Effort '+d[4]+'</em><span class="q '+q[0]+'">'+q[1]+'</span></div><p>'+d[5]+'</p>'+(d[6]?'<div class="note">'+d[6]+'</div>':'')+'</div>';}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function badge(d){var q=Q(d.v,d.e);return '<span class="q '+q[0]+'">'+q[1]+'</span>'}
+function detailHtml(d){var q=Q(d.v,d.e);
+ return '<b>Evidence</b>'+esc(d.ev)+'<b>Score vs the AI baseline</b>'+esc(d.ai)+'<b>Quadrant action</b>'+ACT[q[0]]}
+function card(d){var sc=d.v==null?'<em>Not scored</em>':'<em>Value '+d.v+'</em><em>Effort '+d.e+'</em>';
+ return '<article class="card" data-id="'+d.id+'" data-l="'+d.lane+'" data-th="'+d.th+'" data-t="'+esc((d.id+' '+d.name+' '+d.why+' '+d.mv+' '+d.th+' '+d.note).toLowerCase())+'">'+
+ '<button class="h" aria-expanded="false"><span class="id">'+d.id+'</span><span class="n">'+esc(d.name)+'</span><span class="chev" aria-hidden="true">+</span></button>'+
+ '<div class="in"><div class="tags sc">'+sc+badge(d)+'</div><div class="tags"><span class="th">'+d.th+'</span></div>'+
+ '<p class="why">'+esc(d.why)+'</p><div class="mv"><b>Moves:</b> '+esc(d.mv)+'</div><div class="wn"><b>When:</b> '+d.w+'</div>'+
+ (d.note?'<div class="note">'+esc(d.note)+'</div>':'')+'<div class="detail">'+detailHtml(d)+'</div></div></article>'}
+function by(l,g){return D.filter(function(d){return d.lane==l&&(!g||d.grp==g)})}
 var lanes=document.getElementById('lanes');
-["now","next","later"].forEach(function(k){
- lanes.innerHTML+='<div class="lane '+k+'" data-lane="'+k+'"><h2>'+L[k][0]+'</h2><span class="when">'+L[k][1]+'</span>'+D.filter(function(d){return d[0]==k}).map(card).join('')+'</div>';});
-document.getElementById('cutgrid').innerHTML=D.filter(function(d){return d[0]=='cut'}).map(card).join('');
-var f='all',bar=document.getElementById('bar'),s=document.getElementById('s');
+lanes.innerHTML=
+ '<div class="lane now" data-lane="now"><h2>Now</h2><span class="when">Weeks 1-4 &middot; pilot, 3 accounts</span>'+by("now").map(card).join('')+'</div>'+
+ '<div class="lane next" data-lane="next"><h2>Next</h2><span class="when">Weeks 5-8</span>'+by("next").map(card).join('')+'</div>'+
+ '<div class="lane later" data-lane="later"><h2>Later</h2><span class="when">After the 8-week decision</span><div class="sub">'+
+  '<div class="gh" data-grp="spare"><h3>Spare capacity (Fill-Ins)</h3><small>Cheap, not strategic. We pick them up when there is room.</small>'+by("later","spare").map(card).join('')+'</div>'+
+  '<div class="gh" data-grp="deferred"><h3>Deferred (Time Sinkers)</h3><small>Low value for high effort. We defer them, or kill them.</small>'+by("later","deferred").map(card).join('')+'</div></div></div>';
+var nd=by("no");document.getElementById('nd1').innerHTML=card(nd[0]);document.getElementById('nd2').innerHTML=card(nd[1]);
+
+var mg=document.getElementById('mg'),h='';
+[5,4,3,2,1].forEach(function(v){[1,2,3,4,5].forEach(function(e){
+ var q=Q(v,e)[0],items=D.filter(function(d){return d.v==v&&d.e==e});
+ h+='<div class="cell '+q+(e==2?' ve2':'')+(v==4?' rv4':'')+'" style="grid-column:'+e+';grid-row:'+(6-v)+'">'+items.map(function(d){return '<button class="chip '+d.lane+'" data-id="'+d.id+'" aria-pressed="false" title="'+esc(d.name)+'"><b>'+d.id+'</b>'+esc(d.s)+'</button>'}).join('')+'</div>'});});
+h+='<div class="qlab" style="grid-column:1/3;grid-row:1">Quick Win<small>Now: build first</small></div>'+
+ '<div class="qlab" style="grid-column:3/6;grid-row:1">Major Project<small>Next: the big bets</small></div>'+
+ '<div class="qlab" style="grid-column:1/3;grid-row:3">Fill-In<small>Later: spare capacity</small></div>'+
+ '<div class="qlab" style="grid-column:3/6;grid-row:3">Time Sinker<small>Defer or kill</small></div>';
+mg.innerHTML=h;
+function showM(id){var d=D.filter(function(x){return x.id==id})[0];
+ mg.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.id==id)});
+ document.getElementById('mdetail').innerHTML='<span class="id" style="font-weight:600;font-size:12px;background:var(--btint);color:var(--bt);padding:2px 9px;border-radius:99px">'+d.id+'</span> '+badge(d)+' <span class="q" style="background:var(--bg);color:var(--ink)">'+LN[d.lane]+'</span><h4>'+esc(d.name)+'</h4>'+
+  '<div>Value '+d.v+' &middot; Effort '+d.e+'</div><b>Why</b>'+esc(d.why)+'<b>Moves</b>'+esc(d.mv)+'<b>Evidence</b>'+esc(d.ev)+'<b>Score vs the AI baseline</b>'+esc(d.ai)}
+mg.addEventListener('click',function(e){var c=e.target.closest('.chip');if(c)showM(c.dataset.id)});
+
+var st={v:'team',f:'all',t:'all'},s=document.getElementById('s');
+function press(g,attr,val){document.querySelectorAll('#'+g+' button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset[attr]==val)})}
 function apply(){
- var t=s.value.trim().toLowerCase(),shown=0;
- document.body.className=f=='cut'?'f-cut':'';
+ var q=s.value.trim().toLowerCase(),shown=0;
+ document.body.className='v-'+st.v;
  document.querySelectorAll('.card').forEach(function(c){
-  var ok=(f=='all'||f==c.dataset.l)&&(!t||c.dataset.t.indexOf(t)>-1);
+  var ok=(st.f=='all'||st.f==c.dataset.l)&&(st.t=='all'||st.t==c.dataset.th)&&(!q||c.dataset.t.indexOf(q)>-1);
   c.classList.toggle('hide',!ok);if(ok)shown++;});
  document.querySelectorAll('.lane').forEach(function(l){
-  var any=l.querySelector('.card:not(.hide)');
-  l.classList.toggle('hide',(f!='all'&&f!=l.dataset.lane)||(!any&&(f!='all'||!!t)));});
- document.getElementById('cut').classList.toggle('hide',(f!='all'&&f!='cut')||!document.querySelector('#cut .card:not(.hide)'));
+  l.classList.toggle('hide',!l.querySelector('.card:not(.hide)'));});
+ document.querySelectorAll('.gh').forEach(function(g){g.classList.toggle('hide',!g.querySelector('.card:not(.hide)'))});
+ var vis=document.querySelectorAll('.lane:not(.hide)').length;
+ lanes.style.gridTemplateColumns=vis==3||vis==0?'1fr 1fr 2.1fr':'repeat('+vis+',1fr)';
+ document.querySelectorAll('.lane .sub').forEach(function(x){x.style.gridTemplateColumns=x.querySelectorAll('.gh:not(.hide)').length>1?'1fr 1fr':'1fr'});
+ document.getElementById('nd').classList.toggle('hide',!document.querySelector('#nd .card:not(.hide)'));
  document.getElementById('empty').style.display=shown?'none':'block';
- lanes.style.gridTemplateColumns=f=='all'||t?'repeat(3,1fr)':'1fr';
- if(!t&&f=='all')lanes.style.gridTemplateColumns='repeat(3,1fr)';
- else lanes.style.gridTemplateColumns='repeat('+Math.max(1,document.querySelectorAll('.lane:not(.hide)').length)+',1fr)';
+ mg.querySelectorAll('.chip').forEach(function(c){
+  var d=D.filter(function(x){return x.id==c.dataset.id})[0];
+  var ok=(st.f=='all'||st.f==d.lane)&&(st.t=='all'||st.t==d.th)&&(!q||document.querySelector('.card[data-id="'+d.id+'"]').dataset.t.indexOf(q)>-1);
+  c.classList.toggle('dim',!ok)});
 }
-bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f=b.dataset.f;
- bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});apply();});
+document.getElementById('views').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.v=b.dataset.v;press('views','v',st.v);apply();});
+document.getElementById('lanef').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.f=b.dataset.f;press('lanef','f',st.f);apply();});
+document.getElementById('themef').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.t=b.dataset.t;press('themef','t',st.t);apply();});
 s.addEventListener('input',apply);
+document.getElementById('team').addEventListener('click',function(e){
+ var b=e.target.closest('.card .h');if(!b||st.v!='team')return;
+ var c=b.closest('.card'),o=!c.classList.contains('open');c.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});
+var m=(location.hash||'').replace('#','');if(m=='leader'||m=='matrix'||m=='team'){st.v=m;press('views','v',m);}
+showM('B11a');apply();
 </script>
 </body></html>

@@ -14,6 +14,8 @@
 
 ![RouteLogic Velocity one-page strategic map](strategic-map.png)
 
+Live page: https://thomas-kirk-ingka.github.io/pm-final-project/01-product-thinking/strategic-map.html (works after the page is merged and Pages has built).
+
 ```mermaid
 flowchart TB
   C(["🚚 <b>RouteLogic Velocity</b><br/>Discovery sprint"]):::centre
@@ -44,22 +46,22 @@ flowchart TB
 
   subgraph S3["3 · Feature ideas: impact vs effort (effort is an assumption)"]
     direction TB
-    subgraph Q1["Quick wins"]
-      I1["One-tap Mark Delivered"]
+    subgraph Q1["Quick Win"]
+      I1["One-tap Finish stop"]
       I2["Surface core actions"]
     end
-    subgraph Q2["Big bets"]
+    subgraph Q2["Major Project"]
       I3["Crash fix"]
       I4["Offline stop cache"]
       I5["Reassignment push"]
       I6["Photo retry queue"]
       I7["Accurate status board"]
     end
-    subgraph Q3["Fill-ins"]
+    subgraph Q3["Fill-In"]
       I8["Re-openable tutorial"]
       I9["GPS drift handling"]
     end
-    subgraph Q4["Money pits?"]
+    subgraph Q4["Time Sinker"]
       I10["Saved route overrides"]
     end
     T3["⚡ Tension: hide or remove? Hiding protects the power users but keeps the clutter and cost in the code."]:::tension
@@ -97,15 +99,15 @@ flowchart TB
   M1 ~~~ M2 ~~~ M3 ~~~ T4
   R1 ~~~ R2 ~~~ R3 ~~~ T5
 
-  classDef centre fill:#f5a623,stroke:#b36b00,color:#000,stroke-width:2px
-  classDef tension fill:#f8c8dc,stroke:#c2185b,color:#000
-  classDef default fill:#fff6c9,stroke:#c9b458,color:#000
-  style S1 fill:#fffbe6,stroke:#c9b458
-  style S2 fill:#fffbe6,stroke:#c9b458
-  style S3 fill:#fffbe6,stroke:#c9b458
-  style S4 fill:#fffbe6,stroke:#c9b458
-  style S5 fill:#fffbe6,stroke:#c9b458
-  style X fill:#fffbe6,stroke:#c9b458
+  classDef centre fill:#007AFF,stroke:#0060DF,color:#ffffff,stroke-width:2px
+  classDef tension fill:#DCEBFF,stroke:#0060DF,color:#1D1D1F
+  classDef default fill:#ffffff,stroke:#C6C6C8,color:#1D1D1F
+  style S1 fill:#F2F2F7,stroke:#C6C6C8
+  style S2 fill:#F2F2F7,stroke:#C6C6C8
+  style S3 fill:#F2F2F7,stroke:#C6C6C8
+  style S4 fill:#F2F2F7,stroke:#C6C6C8
+  style S5 fill:#F2F2F7,stroke:#C6C6C8
+  style X fill:#F2F2F7,stroke:#C6C6C8
 ```
 
 The evidence behind each box (BUG-/UXR- IDs, ratings, assumptions) is in the sections below.
@@ -117,10 +119,10 @@ quadrantChart
     title Ranked ideas: effort vs impact (assumption to validate)
     x-axis Low effort --> High effort
     y-axis Low impact --> High impact
-    quadrant-1 Plan carefully
-    quadrant-2 Quick wins
-    quadrant-3 Fill-ins
-    quadrant-4 Reconsider
+    quadrant-1 Major Project
+    quadrant-2 Quick Win
+    quadrant-3 Fill-In
+    quadrant-4 Time Sinker
     "1 One-tap delivered": [0.3, 0.9]
     "2 Crash fix": [0.5, 0.92]
     "3 Offline cache": [0.68, 0.88]

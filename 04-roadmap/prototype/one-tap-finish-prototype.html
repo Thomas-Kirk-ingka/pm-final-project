@@ -3,60 +3,90 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One-Tap Finish a Stop (B11a) - prototype</title>
 <style>
-:root{--ink:#16302b;--mut:#5f6f6a;--cream:#faf4e6;--yel:#ffd23f;--grn:#1f7a5c;--red:#c4452b;--paper:#fffdf6;--line:#e2d9bf}
+:root{--ink:#1D1D1F;--mut:#6E6E73;--bg:#F2F2F7;--card:#fff;--sep:#C6C6C8;--blue:#007AFF;--bt:#0060DF;--bs:#0A63D8;--btint:#DCEBFF;--sw:#34C759;--grn:#248A3D;--red:#D70015;--org:#C93400}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--cream);font-family:"Avenir Next","Trebuchet MS",Verdana,sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:20px 12px 30px;min-height:100vh}
-.eb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--grn)}
-h1{font-size:24px;line-height:1.1;margin:4px 0 12px;font-weight:900}
-h1 mark{background:linear-gradient(transparent 58%,var(--yel) 58%);color:inherit;padding:0 3px}
-.phone{width:390px;max-width:100%;background:var(--paper);border:3px solid var(--ink);border-radius:30px;box-shadow:6px 8px 0 rgba(22,48,43,.12);overflow:hidden;display:flex;flex-direction:column;height:830px;position:relative}
-.top{background:var(--ink);color:var(--yel);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:15px}
-.top small{color:#cfe3dc;font-weight:700;font-size:12px}
-.body{flex:1;overflow-y:auto;padding:16px 18px 14px}
-.chip{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:#efe6cc}
-.chip.done{background:var(--grn);color:#fff}.chip.pend{background:var(--yel)}
-.stopcard{background:#fff3c4;border:2px solid var(--yel);border-radius:16px;padding:14px 16px;margin-bottom:12px}
-.stopcard .no{font-size:13px;font-weight:800;color:var(--grn)}
-.stopcard .ad{font-size:21px;font-weight:900;line-height:1.15;margin:4px 0 8px}
-.req{font-size:14px;color:var(--mut);margin-top:8px}
-.big{display:block;width:100%;font:inherit;font-weight:900;font-size:20px;padding:18px;border-radius:16px;border:3px solid var(--ink);background:var(--yel);color:var(--ink);cursor:pointer;margin-top:10px;box-shadow:0 4px 0 var(--ink)}
-.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.big.sec{background:var(--paper);font-size:16px;padding:13px;box-shadow:none}
-.list{margin-top:14px}
-.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;border-top:1px dashed var(--line)}
-h2{font-size:22px;font-weight:900;margin-bottom:4px}
-.sub{font-size:14px;color:var(--mut);margin-bottom:10px;line-height:1.4}
-.proof{width:100%;border:2px dashed var(--ink);border-radius:14px;background:var(--paper);padding:16px;text-align:center;font:inherit;font-weight:800;font-size:16px;cursor:pointer;color:var(--ink)}
-.proof.ok{border-style:solid;background:#e3f1ea;border-color:var(--grn);color:var(--grn);cursor:default}
-.photo{height:60px;border-radius:8px;background:repeating-linear-gradient(45deg,#cfe3dc,#cfe3dc 8px,#e3f1ea 8px,#e3f1ea 16px);margin-bottom:6px}
-.lbl{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--grn);margin:14px 0 6px}
-.chk{display:flex;gap:12px;align-items:center;width:100%;font:inherit;font-size:16px;font-weight:700;text-align:left;padding:11px 14px;margin-bottom:8px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer}
-.chk i{flex:none;width:26px;height:26px;border:2px solid var(--ink);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff}
-.chk.on{border-color:var(--grn);background:#e3f1ea}.chk.on i{background:var(--grn);border-color:var(--grn)}
-.chk.miss,.proof.miss{border-color:var(--red);background:#fbe9e4}
-.prompt{background:#fbe9e4;border:2px solid var(--red);color:var(--red);font-weight:800;font-size:14.5px;border-radius:12px;padding:10px 12px;margin-top:8px}
-.prompt.fail{background:var(--red);color:#fff}
-.tick{width:84px;height:84px;border-radius:50%;background:var(--grn);color:#fff;font-size:50px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:10px auto}
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:32px 16px 40px;min-height:100vh;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+button{font:inherit;color:inherit}
+.eb{font-size:13px;font-weight:600;color:var(--mut)}
+h1{font-size:28px;line-height:1.15;margin:4px 0 20px;font-weight:700;letter-spacing:-.02em}
+h1 mark{background:none;color:inherit}
+.stage{display:flex;gap:32px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.panel{width:300px;background:var(--card);border-radius:16px;padding:18px 18px 12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.panel h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.panel p{font-size:13px;color:var(--mut);line-height:1.4;margin-bottom:8px}
+.panel .stat{margin-top:8px;border-top:1px solid var(--sep);padding-top:6px}
+.panel .line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px;line-height:1.3}
+.panel .line b{font-weight:600}
+.flag{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:12px;min-height:44px;width:100%;background:none;border:0;font-size:15px;font-weight:400;text-align:left;cursor:pointer;border-top:1px solid var(--sep)}
+.sw{display:block;position:relative;width:51px;height:31px;border-radius:99px;background:#E5E5EA;flex:none;transition:.2s}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}
+.sw.on{background:var(--sw)}.sw.on:after{left:22px}
+.phone{width:410px;max-width:100%;background:#000;border:10px solid #1D1D1F;border-radius:54px;box-shadow:0 12px 32px rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column;height:880px;position:relative}
+.scr{flex:1;display:flex;flex-direction:column;background:var(--bg);min-height:0;position:relative}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 28px 4px;font-size:15px;font-weight:600;background:var(--bg)}
+.sb svg{height:12px;margin-left:5px;vertical-align:-1px}
+.nav{padding:6px 20px 8px;background:var(--bg)}
+.nav .t{font-size:34px;font-weight:700;letter-spacing:-.022em;line-height:1.1}
+.nav small{display:block;font-size:15px;color:var(--mut);margin-top:2px}
+.body{flex:1;overflow-y:auto;padding:8px 16px 16px}
+.foot{padding:12px 16px 26px;background:var(--bg);border-top:1px solid rgba(60,60,67,.18)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:rgba(201,52,0,.12);color:var(--org)}
+.chip.wait{background:rgba(0,122,255,.12);color:var(--bt)}
+.nav #ind{margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.offb{background:rgba(201,52,0,.10);color:var(--org);font-size:13px;font-weight:600;border-radius:10px;padding:8px 12px;width:100%}
+.chip.done{background:rgba(36,138,61,.14);color:var(--grn)}
+.group{background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.stopcard{padding:16px}
+.stopcard .no{font-size:13px;font-weight:600;color:var(--bt)}
+.stopcard .ad{font-size:22px;font-weight:600;line-height:1.2;margin:4px 0 10px;letter-spacing:-.01em}
+.req{font-size:15px;color:var(--mut);margin-top:10px}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;font-weight:600;font-size:17px;padding:0 16px;border-radius:14px;border:0;background:var(--bs);color:#fff;cursor:pointer}
+.big:active{opacity:.75}
+.big.sec{background:var(--btint);color:var(--bt);margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:17px;padding:11px 16px;min-height:44px;border-top:1px solid var(--sep);margin-left:16px;padding-left:0;padding-right:16px}
+.row:first-child{border-top:0}
+h2{font-size:22px;font-weight:700;margin-bottom:4px;letter-spacing:-.015em}
+.sub{font-size:15px;color:var(--mut);margin-bottom:10px;line-height:1.4}
+.lbl{font-size:13px;font-weight:400;color:var(--mut);margin:16px 16px 6px;text-transform:none}
+.proof{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;border:0;background:var(--card);padding:0 16px;font-size:17px;cursor:pointer;color:var(--bt);text-align:left;border-radius:12px}
+.proof svg{flex:none}
+.proof.ok{color:var(--grn);cursor:default;font-weight:600}
+.photo{height:64px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(45deg,#D8E7F7,#D8E7F7 8px,#EAF2FB 8px,#EAF2FB 16px)}
+.photo+.proof{border-radius:0 0 12px 12px}
+.chk{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;font-size:17px;text-align:left;padding:8px 16px;min-height:50px;border:0;border-top:1px solid var(--sep);background:var(--card);cursor:pointer}
+.chk:first-child{border-top:0}
+.chk.miss{color:var(--red)}
+.proof.miss{box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red)}
+.prompt{background:rgba(215,0,21,.09);color:var(--red);font-weight:600;font-size:15px;border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.tick{width:88px;height:88px;border-radius:50%;background:var(--sw);display:flex;align-items:center;justify-content:center;margin:52px auto 12px}
 .center{text-align:center}
-.rec{background:#efe6cc;border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px}
-.rec div{display:flex;justify-content:space-between;padding:3px 0}
-.dock{border-top:2px solid var(--line);background:#f3ecd6;padding:10px 18px;font-size:12.5px}
-.dock .line{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
-.flag{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:13px;font-weight:800}
-.sw{position:relative;width:46px;height:26px;border-radius:99px;background:#b9b09a;border:2px solid var(--ink);cursor:pointer;flex:none}
-.sw:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:.15s}
-.sw.on{background:var(--grn)}.sw.on:after{left:22px}
-.note{margin-top:14px;font-size:12.5px;color:var(--mut);max-width:390px;line-height:1.45;text-align:center}
-.link{background:none;border:0;font:inherit;font-weight:800;font-size:13.5px;color:var(--mut);text-decoration:underline;cursor:pointer;display:block;margin:12px auto 0}
-.old{background:#f3ecd6;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;margin-bottom:10px}
+.rec{background:var(--card);border-radius:12px;padding:8px 16px;margin:16px 0}
+.rec>b{display:block;font-size:13px;font-weight:600;color:var(--mut);padding:6px 0}
+.rec div{display:flex;justify-content:space-between;padding:8px 0;font-size:17px;border-top:1px solid var(--sep)}
+.rec div b{font-weight:600}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:14px 14px 0 0;z-index:6;padding:8px 16px 26px;max-height:88%;overflow-y:auto;box-shadow:0 -4px 24px rgba(0,0,0,.2)}
+.grab{width:36px;height:5px;border-radius:3px;background:#C7C7CC;margin:0 auto 12px}
+.sheet h2{margin-bottom:2px}
+.sheet .big{margin-top:16px}
+.toast{position:absolute;bottom:138px;left:50%;transform:translateX(-50%);background:rgba(29,29,31,.88);color:#fff;font-size:15px;font-weight:600;border-radius:99px;padding:10px 18px;z-index:7;display:flex;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.note{margin-top:20px;font-size:13px;color:var(--mut);max-width:420px;line-height:1.45;text-align:center}
+.link{background:none;border:0;font-size:15px;color:var(--bt);cursor:pointer;display:block;margin:12px auto 0;min-height:44px}
+.old{display:inline-block;background:rgba(0,122,255,.1);color:var(--bt);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
 </style></head><body>
 <div class="eb">Prototype &middot; B11a first slice</div>
-<h1>One-Tap <mark>Finish a Stop</mark></h1>
+<h1>One-Tap Finish a Stop</h1>
 
-<div class="phone" id="phone">
- <div class="top"><span>RouteLogic Velocity</span><small id="hdr"></small></div>
- <div class="body" id="body"></div>
- <div class="dock" id="dock"></div>
+<div class="stage">
+<div class="phone" id="phone"><div class="scr" id="scr">
+ <div class="sb"><span>9:41</span><span aria-hidden="true"><svg viewBox="0 0 18 12" fill="#1D1D1F"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="#1D1D1F" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#1D1D1F"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#1D1D1F" opacity=".4"/></svg></span></div>
+ <div class="nav"><div class="t">RouteLogic Velocity</div><small id="hdr"></small><div id="ind"></div></div>
+<div class="body" id="body"></div>
+<div class="foot" id="foot"></div>
+<div id="over"></div>
+</div></div>
+<aside class="panel" aria-label="Test panel"><h3>Test panel</h3><p>Not part of the app. These switches are for testing the prototype.</p><div id="sw"></div><div class="stat" id="stat"></div></aside>
 </div>
 <div class="note">Prototype with invented stops and simulated photo and save. Nothing leaves this page. The behaviours shown are design intent (hypotheses to validate).</div>
 
@@ -64,7 +94,9 @@ h2{font-size:22px;font-weight:900;margin-bottom:4px}
 const CHECKS = ["Gate or door left secure", "Goods handed over to named person", "No visible damage on arrival"];
 const S = {
   flag: true,            // feature flag: on = one tap, off = old 3-tap flow
-  failSave: false,       // simulate a failed save
+  noSignal: false,       // simulate no signal: finishes are saved on the phone and sent later
+  sent: {},              // unique IDs already sent, so nothing goes out twice
+  nid: 0,
   stops: [
     {addr: "12 Example Street, Unit A", status: "pending"},
     {addr: "48 Sample Road, Dock 2", status: "pending"},
@@ -76,7 +108,6 @@ const S = {
   proof: false,
   checks: [false, false, false],
   missing: null,
-  failed: false,
   taps: 0,               // navigation taps for the current finish
   rec: null,
   log: [],               // pilot log: finishes with checks complete, with tap count
@@ -85,27 +116,38 @@ const S = {
 };
 const $ = id => document.getElementById(id);
 const stop = () => S.stops[S.cur];
-function resetForm(){ S.proof = false; S.checks = [false,false,false]; S.missing = null; S.failed = false; S.taps = 0; }
+function resetForm(){ S.proof = false; S.checks = [false,false,false]; S.missing = null; S.taps = 0; }
 function set(fn){ fn(); render(); }
 
 function toggleFlag(){ set(() => { S.flag = !S.flag; if (S.screen !== "success") { S.screen = "entry"; resetForm(); } }); }
-function toggleFail(){ set(() => { S.failSave = !S.failSave; S.failed = false; }); }
+function toggleSignal(){ set(() => { S.noSignal = !S.noSignal; if (!S.noSignal) flush(); }); }
+// signal is back: waiting records send by themselves (Sending... then Sent), each ID at most once
+function flush(){
+  S.stops.forEach(x => { if (x.sync === "waiting") { x.sync = "sending"; setTimeout(() => finishSend(x), 900); } });
+}
+function finishSend(x){
+  if (x.sync !== "sending" || S.sent[x.uid] || S.noSignal) { if (x.sync === "sending" && S.noSignal) x.sync = "waiting"; render(); return; }
+  S.sent[x.uid] = true; x.sync = "sent"; render();
+}
+const waiting = () => S.stops.filter(x => x.sync === "waiting" || x.sync === "sending").length;
 
 function startFinish(){ set(() => { resetForm(); S.taps = 1; S.screen = S.flag ? "sheet" : "old1"; }); }
 function addProof(){ set(() => { S.proof = true; S.missing = null; }); }
-function toggleCheck(i){ set(() => { S.checks[i] = !S.checks[i]; S.missing = null; S.failed = false; }); }
+function toggleCheck(i){ set(() => { S.checks[i] = !S.checks[i]; S.missing = null; }); }
 
 function missingItem(){
-  if (!S.proof) return "Proof photo is missing. Add proof to finish.";
+  if (!S.proof) return "Add a proof photo to finish.";
   const i = S.checks.findIndex(c => !c);
-  if (i >= 0) return "Check missing: " + CHECKS[i] + ".";
+  if (i >= 0) return "One more check: " + CHECKS[i] + ".";
   return null;
 }
 function confirmFinish(){ set(() => { const m = missingItem(); if (m) { S.missing = m; return; } save(); }); }
 function save(){
-  if (S.failSave) { S.failed = true; return; } // clear failed state, never silent success
-  stop().status = "delivered";
-  S.rec = {stop: stop().addr, proof: S.proof, checks: S.checks.filter(Boolean).length + " of " + CHECKS.length};
+  const x = stop();
+  x.status = "delivered"; x.uid = "S" + (++S.nid); x.tapped = Date.now(); // original tap time and a unique ID travel with the record
+  x.sync = S.noSignal ? "waiting" : "sent";
+  if (x.sync === "sent") S.sent[x.uid] = true;
+  S.rec = {stop: x.addr, sync: x.sync, proof: S.proof, checks: S.checks.filter(Boolean).length + " of " + CHECKS.length};
   S.log.push({taps: S.taps});
   S.screen = "success"; S.undoLeft = 5;
   clearInterval(S.timer);
@@ -114,7 +156,7 @@ function save(){
 function undo(){
   set(() => {
     clearInterval(S.timer); S.undoLeft = 0;
-    stop().status = "pending"; S.log.pop(); S.rec = null; resetForm(); S.screen = "entry";
+    const u = stop(); u.status = "pending"; u.sync = null; delete S.sent[u.uid]; u.uid = null; S.log.pop(); S.rec = null; resetForm(); S.screen = "entry";
   });
 }
 function nextStop(){
@@ -129,66 +171,75 @@ function nextStop(){
 function exception(){ set(() => { S.screen = "old1"; S.missing = null; }); }
 function oldNext(to){ set(() => { S.taps++; S.screen = to; }); }
 function oldProofNext(){
-  set(() => { if (!S.proof) { S.missing = "Proof photo is missing. Add proof to finish."; return; } S.missing = null; S.taps++; S.screen = "old3"; });
+  set(() => { if (!S.proof) { S.missing = "Add a proof photo to finish."; return; } S.missing = null; S.taps++; S.screen = "old3"; });
 }
 function oldDone(){ set(() => { const m = missingItem(); if (m) { S.missing = m; return; } save(); }); }
 
 function avgTaps(){
   return S.log.length ? (S.log.reduce((a, b) => a + b.taps, 0) / S.log.length).toFixed(1) : "-";
 }
-const chkHtml = fn => CHECKS.map((c, i) => '<button class="chk ' + (S.checks[i] ? "on" : "") + (S.missing && S.missing.indexOf(c) >= 0 ? " miss" : "") + '" onclick="toggleCheck(' + i + ')"><i>' + (S.checks[i] ? "\u2713" : "") + '</i>' + c + '</button>').join("");
+const swH = on => '<span class="sw ' + (on ? "on" : "") + '"></span>';
+const chkHtml = () => '<div class="group">' + CHECKS.map((c, i) => '<button class="chk' + (S.missing && S.missing.indexOf(c) >= 0 ? " miss" : "") + '" role="switch" aria-checked="' + S.checks[i] + '" onclick="toggleCheck(' + i + ')"><span>' + c + '</span>' + swH(S.checks[i]) + '</button>').join("") + '</div>';
+const cam = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const okI = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const proofHtml = () => S.proof
-  ? '<div class="photo"></div><button class="proof ok">\u2713 Photo added (simulated)</button>'
-  : '<button class="proof ' + (S.missing && /proof/i.test(S.missing) ? "miss" : "") + '" onclick="addProof()">\ud83d\udcf7 Take proof photo</button>';
+  ? '<div class="group"><div class="photo"></div><button class="proof ok">' + okI + 'Photo added (simulated)</button></div>'
+  : '<div class="group"><button class="proof ' + (S.missing && /proof/i.test(S.missing) ? "miss" : "") + '" onclick="addProof()">' + cam + 'Take proof photo</button></div>';
+const syncLbl = x => x.sync === "waiting" ? "Waiting to send" : x.sync === "sending" ? "Sending\u2026" : "Sent";
+const syncChip = x => '<span class="chip ' + (x.sync === "sent" ? "done" : "wait") + '">' + syncLbl(x) + '</span>';
 
 function render(){
   const done = S.stops.filter(s => s.status === "delivered").length;
   $("hdr").textContent = "Stop " + (S.cur + 1) + " of " + S.stops.length + " \u00b7 " + done + " done";
+  const wn = waiting();
+  $("ind").innerHTML = (S.noSignal ? '<div class="offb">No signal. You can keep finishing stops.</div>' : '') + (wn ? '<span class="chip wait">' + wn + ' waiting to send</span>' : '');
   const st = stop();
-  let h = '<div class="flag"><span class="sw ' + (S.flag ? "on" : "") + '" onclick="toggleFlag()" role="switch" aria-checked="' + S.flag + '"></span>One-tap finish: ' + (S.flag ? "ON" : "OFF (old 3-tap flow)") + '</div>' +
-          '<div class="flag"><span class="sw ' + (S.failSave ? "on" : "") + '" onclick="toggleFail()" role="switch" aria-checked="' + S.failSave + '"></span>Simulate a failed save: ' + (S.failSave ? "ON" : "OFF") + '</div>';
+  let h = '', f = '', o = '';
+  $("sw").innerHTML =
+    '<button class="flag" role="switch" aria-checked="' + S.flag + '" onclick="toggleFlag()">' + swH(S.flag) + '<span>One-tap finish: ' + (S.flag ? "ON" : "OFF (old 3-screen flow)") + '</span></button>' +
+    '<button class="flag" role="switch" aria-checked="' + S.noSignal + '" onclick="toggleSignal()">' + swH(S.noSignal) + '<span>Simulate no signal: ' + (S.noSignal ? "ON" : "OFF") + '</span></button>';
 
-  if (S.screen === "entry") {
+  if (S.screen === "entry" || S.screen === "sheet") {
     const isDone = st.status === "delivered";
-    h += '<div class="stopcard"><div class="no">Stop ' + (S.cur + 1) + '</div><div class="ad">' + st.addr + '</div><span class="chip ' + (isDone ? "done" : "pend") + '">' + (isDone ? "Delivered" : "Pending") + '</span>' +
+    h += '<div class="group stopcard"><div class="no">Stop ' + (S.cur + 1) + '</div><div class="ad">' + st.addr + '</div><span class="chip ' + (isDone ? "done" : "pend") + '">' + (isDone ? "Delivered" : "Pending") + '</span>' +
          '<div class="req">' + CHECKS.length + ' required checks + proof photo</div></div>';
-    h += isDone ? '<button class="big" onclick="nextStop()">Next stop</button>' : '<button class="big" onclick="startFinish()">Finish stop</button>';
-    h += '<div class="list">' + S.stops.map((s, i) => '<div class="row"><span>' + (i + 1) + '. ' + s.addr + '</span><span class="chip ' + (s.status === "delivered" ? "done" : "pend") + '">' + (s.status === "delivered" ? "Done" : "Pending") + '</span></div>').join("") + '</div>';
+    h += '<div class="group">' + S.stops.map((x, i) => '<div class="row"><span>' + (i + 1) + '. ' + x.addr + '</span>' + (x.status === "delivered" ? (x.sync === "sent" ? '<span class="chip done">Done</span>' : syncChip(x)) : '<span class="chip pend">Pending</span>') + '</div>').join("") + '</div>';
+    f = isDone ? '<button class="big" onclick="nextStop()">Next stop</button>' : '<button class="big" onclick="startFinish()">Finish stop</button>';
   }
   if (S.screen === "sheet") {
-    h += '<h2>Finish stop ' + (S.cur + 1) + '</h2><div class="sub">' + st.addr + '. Proof and checks, all here.</div>';
-    h += '<div class="lbl">Proof photo</div>' + proofHtml();
-    h += '<div class="lbl">Required checks. You confirm each one.</div>' + chkHtml();
-    if (S.missing) h += '<div class="prompt">' + S.missing + '</div>';
-    if (S.failed) h += '<div class="prompt fail">Save failed. Nothing was recorded. Tap Confirm finish to try again.</div>';
-    h += '<button class="big" onclick="confirmFinish()">Confirm finish</button>';
-    h += '<button class="link" onclick="exception()">Partial or failed delivery? Use the full flow</button>';
+    o += '<div class="dim"></div><div class="sheet" role="dialog" aria-label="Finish stop"><div class="grab"></div><h2>Finish stop ' + (S.cur + 1) + '</h2><div class="sub">' + st.addr + '. Proof and checks, all here.</div>';
+    o += '<div class="lbl">Proof photo</div>' + proofHtml();
+    o += '<div class="lbl">Required checks. You confirm each one.</div>' + chkHtml();
+    if (S.missing) o += '<div class="prompt">' + S.missing + '</div>';
+    o += '<button class="big" onclick="confirmFinish()">Confirm finish</button>';
+    o += '<button class="link" onclick="exception()">Partial or failed delivery? Use the full flow</button></div>';
   }
   if (S.screen === "success") {
-    h += '<div class="center"><div class="tick">\u2713</div><h2>Stop finished</h2><div class="sub">Saved. ' + S.rec.stop + '</div></div>';
-    h += '<div class="rec"><b>Record saved</b><div><span>Delivered</span><b>yes</b></div><div><span>Proof photo</span><b>' + (S.rec.proof ? "attached" : "none") + '</b></div><div><span>Checks confirmed</span><b>' + S.rec.checks + '</b></div></div>';
-    if (S.undoLeft > 0) h += '<button class="big sec" onclick="undo()">Undo (' + S.undoLeft + 's)</button>';
-    h += '<button class="big" onclick="nextStop()">Next stop</button>';
+    h += '<div class="center"><div class="tick"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Stop finished</h2><div class="sub">' + (stop().sync === "waiting" ? "Saved on phone. Sends when there\u2019s signal." : "Saved. " + S.rec.stop) + '</div></div>';
+    h += '<div class="rec"><b>Record saved</b><div><span>Delivered</span><b>yes</b></div><div><span>Proof photo</span><b>' + (S.rec.proof ? "attached" : "none") + '</b></div><div><span>Checks confirmed</span><b>' + S.rec.checks + '</b></div><div><span>Sending</span>' + syncChip(stop()) + '</div></div>';
+    if (S.undoLeft > 0) f += '<button class="big sec" onclick="undo()">Undo (' + S.undoLeft + 's)</button>';
+    f += '<button class="big" onclick="nextStop()">Next stop</button>';
+    o += '<div class="toast">' + okI.replace('width="22" height="22"', 'width="16" height="16"') + (stop().sync === "waiting" ? "Saved on phone" : "Saved") + '</div>';
   }
   if (S.screen === "old1") {
-    h += '<div class="old">Old flow \u00b7 screen 1 of 3</div><h2>Mark delivered?</h2><div class="sub">' + st.addr + '</div><button class="big" onclick="oldNext(\'old2\')">Mark delivered</button>';
+    h += '<div class="old">Old flow \u00b7 screen 1 of 3</div><h2>Mark delivered?</h2><div class="sub">' + st.addr + '</div>';
+    f = '<button class="big" onclick="oldNext(\'old2\')">Mark delivered</button>';
   }
   if (S.screen === "old2") {
     h += '<div class="old">Old flow \u00b7 screen 2 of 3</div><h2>Proof photo</h2><div class="sub">Add proof, then continue.</div>' + proofHtml();
     if (S.missing) h += '<div class="prompt">' + S.missing + '</div>';
-    h += '<button class="big" onclick="oldProofNext()">Next</button>';
+    f = '<button class="big" onclick="oldProofNext()">Next</button>';
   }
   if (S.screen === "old3") {
     h += '<div class="old">Old flow \u00b7 screen 3 of 3</div><h2>Required checks</h2><div class="sub">Confirm each one, then finish.</div>' + chkHtml();
     if (S.missing) h += '<div class="prompt">' + S.missing + '</div>';
-    if (S.failed) h += '<div class="prompt fail">Save failed. Nothing was recorded. Tap Done to try again.</div>';
-    h += '<button class="big" onclick="oldDone()">Done</button>';
+    f = '<button class="big" onclick="oldDone()">Done</button>';
   }
-  $("body").innerHTML = h;
-  $("dock").innerHTML =
-    '<div class="line"><span>Taps to finish this stop (one-tap 1, old 3)</span><b>' + (S.screen === "entry" ? "-" : S.taps) + '</b></div>' +
+  $("body").innerHTML = h; $("foot").innerHTML = f; $("over").innerHTML = o;
+  $("stat").innerHTML =
+    '<div class="line"><span>Screens to finish this stop (one-tap 1, old flow 3)</span><b>' + (S.screen === "entry" ? "-" : S.taps) + '</b></div>' +
     '<div class="line"><span>Pilot: finished in-app, checks complete</span><b>' + S.log.length + '</b></div>' +
-    '<div class="line"><span>Average taps per finish</span><b>' + avgTaps() + '</b></div>';
+    '<div class="line"><span>Average screens per finish</span><b>' + avgTaps() + '</b></div>';
 }
 render();
 </script>
