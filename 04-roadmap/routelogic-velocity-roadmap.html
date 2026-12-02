@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RouteLogic Velocity: Now / Next / Later</title>
+<style>
+:root{--ink:#16302b;--mut:#5f6f6a;--cream:#faf4e6;--yel:#ffd23f;--grn:#1f7a5c;--red:#c4452b;--paper:#fffdf6;--line:#e2d9bf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;background:var(--cream);font-family:"Avenir Next","Trebuchet MS",Verdana,sans-serif;color:var(--ink);padding:40px 60px 30px}
+.eb{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--grn)}
+h1{font-size:52px;line-height:1.05;margin:8px 0 6px;font-weight:900;letter-spacing:-.01em}
+h1 mark{background:linear-gradient(transparent 58%,var(--yel) 58%);color:inherit;padding:0 4px}
+.tag{font-size:26px;font-weight:700;color:var(--grn)}
+.anchors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:22px 0 18px}
+.anchor{border-left:6px solid var(--yel);padding:2px 0 2px 14px;font-size:14.5px;line-height:1.4}
+.anchor b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--grn);margin-bottom:2px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bar button{font:inherit;font-weight:800;font-size:14px;padding:8px 18px;border-radius:99px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.bar button.on{background:var(--ink);color:var(--yel)}
+.bar input{font:inherit;font-size:14px;padding:9px 16px;border-radius:99px;border:2px solid var(--line);background:var(--paper);width:260px;margin-left:auto}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.lane h2{font-size:30px;font-weight:900;line-height:1.1}
+.lane .when{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--grn);margin:2px 0 12px;display:block}
+.lane.now h2:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--yel);margin-right:10px;box-shadow:0 0 0 3px var(--ink)}
+.lane{background:rgba(255,253,246,.55);border:2px dashed var(--line);border-radius:18px;padding:18px}
+.lane.now{background:#fff3c4;border:2px solid var(--yel)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 15px 14px;margin-bottom:12px;box-shadow:2px 3px 0 rgba(22,48,43,.08)}
+.card .h{display:flex;gap:10px;align-items:baseline}
+.card .id{font-weight:900;font-size:13px;background:var(--ink);color:var(--yel);padding:2px 9px;border-radius:99px;flex:none}
+.card .n{font-weight:900;font-size:17px;line-height:1.2}
+.card .sc{display:flex;gap:8px;align-items:center;margin:8px 0 6px;font-size:12.5px;font-weight:800}
+.card .sc em{white-space:nowrap;font-style:normal;background:#efe6cc;border-radius:6px;padding:2px 8px}
+.q{margin-left:auto;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px;color:#fff;font-weight:900}
+.q.qw{background:var(--grn)}.q.mp{background:var(--ink)}.q.fi{background:#8a7a3a}.q.ts{background:var(--red)}
+.card p{font-size:14.5px;line-height:1.42}
+.card .note{margin-top:7px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.cut{margin-top:24px;border:2px dashed var(--red);border-radius:18px;padding:18px;background:rgba(196,69,43,.04)}
+.cut h2{font-size:26px;font-weight:900}
+.cut .when{font-size:13px;font-weight:800;color:var(--red);display:block;margin:2px 0 12px}
+.cut .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cut .card{margin:0}.cut .n{font-size:15px}.cut .sc{flex-wrap:wrap}.cut .sc em,.cut .q{white-space:nowrap}.cut .q{margin-left:0}
+.cut.dim .card{opacity:.6}
+body.f-cut .lanes{display:none}body.f-cut .cut{opacity:1}body.f-cut .cut .card{opacity:1}
+.hide{display:none!important}
+.empty{display:none;font-size:15px;color:var(--mut);padding:14px 0}
+.foot{margin-top:22px;border-top:2px dashed #d9cfae;padding-top:10px;font-size:13px;color:var(--mut);line-height:1.5}
+</style></head><body>
+<div class="eb">Roadmap &middot; one driver, one long route</div>
+<h1>RouteLogic Velocity: <mark>Now / Next / Later</mark></h1>
+<div class="tag">Finish a stop in one tap.</div>
+
+<div class="anchors">
+ <div class="anchor"><b>Persona</b>Driver on a long route. 40+ stops, weak or no signal.</div>
+ <div class="anchor"><b>Primary metric</b>Stops finished in-app with checks complete, +25% (proposed).</div>
+ <div class="anchor"><b>Guardrail</b>Core Dispatch CSAT not below 4.3 drivers / 4.1 coordinators. Compliance and proof records stay complete.</div>
+ <div class="anchor"><b>Pilot</b>2 engineers + 1 designer + 1 CS lead, 4 weeks, 3 accounts. Decision after an 8-week measurement window.</div>
+</div>
+
+<div class="bar" id="bar">
+ <button data-f="all" class="on">All</button>
+ <button data-f="now">Now</button>
+ <button data-f="next">Next</button>
+ <button data-f="later">Later</button>
+ <button data-f="cut">Cut list</button>
+ <input id="s" type="search" placeholder="Search ID, name or reason" aria-label="Search">
+</div>
+<div class="legend">Badge = Value / Effort rule:
+ <span><span class="q qw">Quick Win</span> V4+ and E2 or less</span>
+ <span><span class="q mp">Major Project</span> V4+ and E3+</span>
+ <span><span class="q fi">Fill-In</span> V3 or less, E2 or less</span>
+ <span><span class="q ts">Time Sinker</span> V3 or less, E3+</span>
+</div>
+
+<div class="lanes" id="lanes"></div>
+<div class="empty" id="empty">Nothing matches. Try another word.</div>
+
+<div class="cut dim" id="cut">
+ <h2>Cut list</h2><span class="when">The no we protect. Five ideas we say no to, so the one-tap bet stays small.</span>
+ <div class="grid" id="cutgrid"></div>
+</div>
+
+<div class="foot">Scores are proposed. The 25% target and the in-app baseline are proposed and not yet validated. Changes vs the AI baseline: B1 effort 3 to 2, B3 value 2 to 3, B6 value 3 to 2. Figures and BUG-/UXR- IDs come from this repo.</div>
+
+<script>
+var Q=function(v,e){return v>=4?(e<=2?["qw","Quick Win"]:["mp","Major Project"]):(e<=2?["fi","Fill-In"]:["ts","Time Sinker"])};
+var L={now:["Now","Weeks 1-4 &middot; pilot, 3 accounts"],next:["Next","Weeks 5-8"],later:["Later","After the decision"]};
+var D=[
+["now","B11a","One-Tap Finish a Stop, first slice",5,4,"One tap saves delivered, proof photo and required checks together. Replaces 3 taps across 3 screens (BUG-2055). Moves the primary metric directly. V5/E4 is for the whole feature; the first slice is scoped to fit the pilot.","Pilot prototype feature."],
+["now","B1","One-Click Compliance Checklist",4,2,"The checklist exists. Drivers use it daily (64%) but rate it 2.8. Pre-filling a form is smaller than a new flow.","If capacity is tight, build B1's pre-fill inside B11a."],
+["next","B11b","One-Tap Finish a Stop, second slice: offline list + photo retry",5,4,"Fixes BUG-2050 (offline does not cache the stop list) and BUG-2061 (~35% of photo uploads fail silently). The crash at 40+ stops (BUG-2031) is tracked here too.",""],
+["next","B3","Shift Handoff Wizard",3,2,"Handoff is the second-biggest time gap (11.3 vs 4.5 min, +6.8). The funnel drops 48% to 31% there. Not a 5: it does not move the driver metric.","Fill-In by the rule. Kept in Next on purpose: dispatcher data is the dependency for our bet."],
+["later","B6","Driver Alert Notifications",2,3,"The measured pain is dispatcher-side reassignment lag (BUG-2044). Alerts do not make a driver finish a stop in-app.",""],
+["later","B9","Compliance Audit Trail Export",2,3,"Helps audits after the stop, not in-app completion. Supports the compliance-records guardrail for the enterprise buyer.",""],
+["later","B2","Smart Daily Report Auto-Fill",2,4,"Reports are not the stop-completion bottleneck. AI-filled compliance data risks incomplete records.",""],
+["cut","B4","Mobile-First Coordinator Dashboard",2,4,"B11 gives the driver the same two-tap promise.",""],
+["cut","B5","Step Progress Indicator",2,1,"Cheap, but it does not make finishing faster. Fold it into the B11 design.",""],
+["cut","B7","Contextual AI ETA Display",1,2,"11% adoption. No link to stops finished with checks.",""],
+["cut","B8","Fleet Analytics Manager View",1,4,"Sales-driven. Managers already rate Reporting 4.5 (86% use). Keep it, hide by role, do not rebuild.",""],
+["cut","B10","In-App Coordinator Training",1,2,"The misery is the driver's, not the new coordinator's.",""]
+];
+function card(d){var q=Q(d[3],d[4]);
+ return '<div class="card" data-l="'+d[0]+'" data-t="'+(d[1]+' '+d[2]+' '+d[5]+' '+d[6]).toLowerCase().replace(/"/g,'')+'"><div class="h"><span class="id">'+d[1]+'</span><span class="n">'+d[2]+'</span></div><div class="sc"><em>Value '+d[3]+'</em><em>Effort '+d[4]+'</em><span class="q '+q[0]+'">'+q[1]+'</span></div><p>'+d[5]+'</p>'+(d[6]?'<div class="note">'+d[6]+'</div>':'')+'</div>';}
+var lanes=document.getElementById('lanes');
+["now","next","later"].forEach(function(k){
+ lanes.innerHTML+='<div class="lane '+k+'" data-lane="'+k+'"><h2>'+L[k][0]+'</h2><span class="when">'+L[k][1]+'</span>'+D.filter(function(d){return d[0]==k}).map(card).join('')+'</div>';});
+document.getElementById('cutgrid').innerHTML=D.filter(function(d){return d[0]=='cut'}).map(card).join('');
+var f='all',bar=document.getElementById('bar'),s=document.getElementById('s');
+function apply(){
+ var t=s.value.trim().toLowerCase(),shown=0;
+ document.body.className=f=='cut'?'f-cut':'';
+ document.querySelectorAll('.card').forEach(function(c){
+  var ok=(f=='all'||f==c.dataset.l)&&(!t||c.dataset.t.indexOf(t)>-1);
+  c.classList.toggle('hide',!ok);if(ok)shown++;});
+ document.querySelectorAll('.lane').forEach(function(l){
+  var any=l.querySelector('.card:not(.hide)');
+  l.classList.toggle('hide',(f!='all'&&f!=l.dataset.lane)||(!any&&(f!='all'||!!t)));});
+ document.getElementById('cut').classList.toggle('hide',(f!='all'&&f!='cut')||!document.querySelector('#cut .card:not(.hide)'));
+ document.getElementById('empty').style.display=shown?'none':'block';
+ lanes.style.gridTemplateColumns=f=='all'||t?'repeat(3,1fr)':'1fr';
+ if(!t&&f=='all')lanes.style.gridTemplateColumns='repeat(3,1fr)';
+ else lanes.style.gridTemplateColumns='repeat('+Math.max(1,document.querySelectorAll('.lane:not(.hide)').length)+',1fr)';
+}
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f=b.dataset.f;
+ bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});apply();});
+s.addEventListener('input',apply);
+</script>
+</body></html>
