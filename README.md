@@ -17,8 +17,8 @@
 | 4 | **PRD & Prototype Sprint** | M4 | ☑ | `04-roadmap/prd-and-prototype.md` |
 | 5 | **Experimentation Plan** | M5 | ☑ | `05-experimentation/experimentation-plan.md` |
 | 6 | **GTM Strategy & Success Dashboard** | M6 | ☑ | `06-launch/gtm-and-dashboard.md` |
-| 6 | **Individual Insights** (reflection) | M6 | ☐ | Filled in on the Final Project Deliverables Builder |
-| ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
+| 6 | **Individual Insights** (reflection) | M6 | ☑ | `06-launch/individual-insights.md` |
+| ★ | **Final Project Presentation** (the deck you submit) | M6 | ☑ | `final-presentation.html` ([live](https://thomas-kirk-ingka.github.io/pm-final-project/final-presentation.html)) |
 
 ## The project in one sentence
 
