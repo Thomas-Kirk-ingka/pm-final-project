@@ -34,7 +34,7 @@
 - **Vision:** A driver finishes a stop in one tap, with proof and checks done.
 - **Press release:** Drivers on long, low-signal routes lose time finishing stops. Today it takes 3 taps across 3 screens (BUG-2055). Five of 7 drivers keep a paper manifest as backup. Now there is one "Finish stop" button. Proof and required checks happen in the same action. The stop is done, and the record is complete.
 - **Metrics:**
-  - Primary: stops finished in-app with checks complete, +25% (proposed).
+  - Primary: stops finished in-app with checks complete, 12.5 points above group A (about +25%, proposed).
   - Guardrail: Core Dispatch CSAT stays >= 4.3 for drivers, and compliance and proof records stay complete.
 
 ### 2. Details
@@ -104,7 +104,7 @@ Planned, not yet held. This is what I will show and what I need from each person
 
 | Who | What we show | What we need |
 |---|---|---|
-| Manager | The prototype and the primary metric (+25%, proposed) | A green light on the problem and the metric |
+| Manager | The prototype and the primary metric (12.5 points above group A, about +25%, proposed) | A green light on the problem and the metric |
 | Engineering lead | The smart behaviours: block, save on phone, undo, flag | Can we ship it in 4 weeks? Is there a simpler path? |
 | Design lead | The logic map and the happy path, not a finished design | A high-fidelity version of the flow |
 
