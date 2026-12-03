@@ -30,6 +30,7 @@ RouteLogic Velocity is for drivers on long, low-signal routes, and the dispatche
 
 | What | Open it | Code |
 |---|---|---|
+| Leadership deck (slides) | [Live page](https://thomas-kirk-ingka.github.io/pm-final-project/velocity-deck.html) | `velocity-deck.html` |
 | Strategic map | [Live page](https://thomas-kirk-ingka.github.io/pm-final-project/01-product-thinking/strategic-map.html) | `01-product-thinking/strategic-map.html` |
 | Future state journey | [Live page](https://thomas-kirk-ingka.github.io/pm-final-project/02-discovery/future-state-journey.html) | `02-discovery/future-state-journey.html` |
 | Roadmap (Now / Next / Later, clickable) | [Live page](https://thomas-kirk-ingka.github.io/pm-final-project/04-roadmap/routelogic-velocity-roadmap.html) | `04-roadmap/routelogic-velocity-roadmap.html` |
