@@ -16,7 +16,7 @@
 ## Channels
 1. **Owned:** In-app tip on the stop card the first time "Finish stop" appears, plus a one-line note the first time "Waiting to send" shows. Drivers open the app every shift, so the message reaches them right when they finish a stop.
 2. **Owned:** Customer Success briefs each account's operations lead and dispatchers, with a before-and-after one-pager. The operations lead switches the feature on and runs the shift-start briefing. An account's rollout checklist isn't done until that briefing is ticked off. The largest account hears about it from a person, not from release notes.
-3. **Earned:** Driver champions. One or two pilot drivers per depot show the new flow at the shift-start briefing. Drivers keep paper because they don't trust the app. A colleague who used it on a route with no signal is more believable than we are. Phase 2 accounts have no pilot drivers yet, so they see a short video of a pilot driver (with consent) until they pick their own champions in week 1.
+3. **Earned:** Driver champions. One or two pilot drivers per depot show the new flow at the shift-start briefing. Drivers keep paper because they don't trust the app. A colleague who used it on a route with no signal is more believable than we are. They start showing it in week 9, after the pilot test. Phase 2 accounts have no pilot drivers yet, so they see a short video of a pilot driver (with consent) until they pick their own champions in week 1.
 
 ## Enablement & Assets
 - **Customer Success:** a before-and-after one-pager (3 screens become 1 screen and 1 confirm), a 2-minute demo recorded from the prototype, a rollout checklist for each depot, and a talk track for the largest account.
@@ -36,14 +36,14 @@
   - Account manager: renewal talk with the largest account.
   - Budget: no paid media. Costs extra: CS time to brief every account after the pilot (the pilot team covers only 3), the demo video and the pilot-driver video. Gaps: there's no in-app help today (BUG-2090), so the tip needs engineering time that competes with B11a. If it doesn't fit, we show the tip once and lean on the briefing card. The renewal case study waits for week-8 results.
 - **Timeline:** All weeks are proposed.
-  - Phase 1, beta (weeks 1–8): 3 pilot accounts, including the largest one. Week 1: flag off, we measure the baseline. Flag on from week 2. We pick champions, and the support answers go live. Go/no-go at week 8.
+  - Phase 1, beta (weeks 1–8): 3 pilot accounts, including the largest one. Week 1: flag off, we measure the baseline. From week 2, every pilot driver gets the phone save, and a random half get the new button (the A/B test in Module 5). We pick champions, and the support answers go live. Go/no-go at week 8.
   - Phase 2, launch (weeks 9–12), only if the pilot passes: roll out one account at a time, with a CS briefing first and the in-app tip on day one.
   - Phase 3, post-launch (weeks 13–20): weekly metric review and support ticket themes, and B11b ships as a quiet release. Decide at week 20.
 
 ## Success Metrics
 - **Metrics:** All targets are proposed.
   1. First use: 80% of active drivers at a live account finish a stop with the new button in their first week with it.
-  2. Stops finished in-app with checks complete: up 25% on the week-1 baseline (flag off), compared with non-pilot drivers over the same weeks. This is the primary metric from Module 3.
+  2. Stops finished in-app with checks complete: 12.5 points (about +25%) above group A, the drivers in the same accounts who keep today's screens, over weeks 2–8. This is the primary metric from Module 3.
   3. Still using it 4 weeks later: 70% of the drivers who tried it in their first week.
   - Guardrails: Core Dispatch CSAT stays at or above 4.3 for drivers and 4.1 for coordinators. Records stay complete. Zero records lost or sent twice, and zero records still "Waiting to send" when the shift ends.
 - **Bad signal to watch for:**
@@ -66,7 +66,7 @@ An M-sized, targeted launch of One-Tap Finish a Stop to drivers at current custo
 | KPI | Baseline | Target | Measurement window |
 |---|---|---|---|
 | Drivers who finish a stop with the new button in their first week | 0% (new feature) | 80% (proposed) | Each driver's first week with it |
-| Stops finished in-app with checks complete (primary) | Week 1, flag off (not measured yet) | +25% vs baseline and non-pilot drivers (proposed) | Weeks 2–8 of the pilot |
+| Stops finished in-app with checks complete (primary) | Week 1, flag off (not measured yet, 50% estimated) | +12.5 points (about +25%) vs group A (proposed) | Weeks 2–8 of the pilot |
 | First-week users still using it 4 weeks later | No baseline (new feature) | 70% (proposed) | 4 weeks after first use |
 | Frontline minutes lost to workarounds per day (north star) | 31 min | Under 15 (proposed) | Re-measured at week 8 and week 20 |
 | Guardrail: Core Dispatch CSAT | 4.3 drivers / 4.1 coordinators | Not below 4.3 / 4.1 | Monthly, from week 2 |
