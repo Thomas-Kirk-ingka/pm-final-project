@@ -86,6 +86,7 @@
 - **Decision log:**
   1. Slice 1 is now bigger: it includes save-on-phone and photo resend for the finish flow (BUG-2061). The offline stop list and crash fix stay in B11b. If the pilot can't carry it, B1's pre-fill moves to Next first.
   2. Pre-fill stays minimal, so B1 doesn't swallow B11a.
+  3. B1's pre-fill moves to Next. The A/B test (Module 5) changes one thing, so pre-fill and Undo wait until after the week-8 read.
 - **Evals (proposed targets):**
   - 100% of finishes have complete required checks and proof.
   - Time on task: 1 tap, and time to finish falls versus today's flow (baseline measured in week 1).

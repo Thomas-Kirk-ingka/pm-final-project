@@ -30,7 +30,7 @@
 ### Final scores
 | ID | Value | Effort | Quadrant | Decision | One-line rationale |
 |---|---|---|---|---|---|
-| B1 | 4 | 2 | Quick Win | Now | Drivers use the checklist daily (64%) but rate it 2.8. A pre-fill is a small change. |
+| B1 | 4 | 2 | Quick Win | Next | Drivers use the checklist daily (64%) but rate it 2.8. A pre-fill is a small change. It waits until after the A/B test, so the test changes one thing. |
 | B2 | 2 | 4 | Time Sinker | Later (deferred) | Reports are not the stop bottleneck. AI-filled checks risk incomplete records. |
 | B3 | 3 | 2 | Fill-In | Next | Second-biggest time gap (+6.8 min). Dispatcher data is our dependency. |
 | B4 | 2 | 4 | Time Sinker | Not doing | A coordinator tool. It does not help a driver finish a stop. |
@@ -45,8 +45,8 @@
 ## Generate your interactive roadmap
 - **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:**
   - **B11a: One-Tap Finish a Stop, first slice.** One tap saves delivered, proof photo and required checks together. It replaces 3 taps across 3 screens (BUG-2055) and moves the primary metric directly. It's also the feature I'll prototype in Lab 2.
-  - **B1: One-Click Compliance Checklist.** It pre-fills the checklist drivers use daily (64%) but rate 2.8. It's a Quick Win, because the checklist already exists. If capacity is tight, it moves to Next first, because slice 1 now carries save-on-phone.
-- **What I cut, and the “no” I’m protecting the scope from:** Not doing: B4 Mobile-First Coordinator Dashboard and B8 Fleet Analytics Manager View. The Fill-Ins (B5, B7, B10) are not cut. They wait in Later as spare capacity. The "no" I'm protecting the scope from is desk and Sales features. They don't help a driver finish a stop faster, and every one we add delays the one-tap stop in a 4-week pilot with 2 engineers. Managers already rate Reporting 4.5, so B8 is not rebuilt. I keep Reporting and hide it by role.
+  - **B1: One-Click Compliance Checklist.** It pre-fills the checklist drivers use daily (64%) but rate 2.8. It's a Quick Win, but it moves to Next. Pre-filled checks would be a second change during the A/B test (Module 5). So we build it during the pilot and switch it on after the week-8 read.
+- **What I cut, and the “no” I’m protecting the scope from:** Not doing: B4 Mobile-First Coordinator Dashboard and B8 Fleet Analytics Manager View. The Fill-Ins (B5, B7, B10) are not cut. They wait in Later as spare capacity. The "no" I'm protecting the scope from is desk and Sales features. They don't help a driver finish a stop faster, and every one we add delays the one-tap stop, which has 4 weeks and 2 engineers to ship. Managers already rate Reporting 4.5, so B8 is not rebuilt. I keep Reporting and hide it by role.
 - **Prototype/roadmap screenshot link (paste into your deliverables):** https://github.com/Thomas-Kirk-ingka/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.png
 
 ## Roadmap
@@ -58,14 +58,14 @@ The HTML version is clickable. It has Team, Leader and Matrix views, plus lane, 
 - Live page: https://thomas-kirk-ingka.github.io/pm-final-project/04-roadmap/routelogic-velocity-roadmap.html
 - Code: `04-roadmap/routelogic-velocity-roadmap.html`
 
-*Last reviewed: 2 December 2026. Next review: after pilot week 4.*
+*Last reviewed: 2 December 2026. Next review: after the week-8 read.*
 
-**Now** (weeks 1-4, pilot with 3 accounts)
+**Now** (4 weeks to build, then the 8-week pilot with 3 accounts)
 - **B11a One-Tap Finish a Stop (first slice).** One tap saves delivered, proof and checks together, on the phone if there is no signal, and sends later (BUG-2061, ~35% of photo uploads fail). It replaces 3 taps across 3 screens (BUG-2055).
-- **B1 One-Click Compliance Checklist.** Drivers use it daily (64%) but rate it 2.8. A pre-fill is a small change.
 
-**Next** (weeks 5-8)
-- **B11b One-Tap Finish a Stop (second slice: offline stop list + crash fix).** Fixes BUG-2050 and BUG-2031.
+**Next** (built during the pilot, switched on after the week-8 read)
+- **B1 One-Click Compliance Checklist.** Drivers use it daily (64%) but rate it 2.8. A pre-fill is a small change. It waits so the A/B test changes one thing. Pre-fill never confirms a check for the driver.
+- **B11b One-Tap Finish a Stop (second slice: offline stop list + crash fix).** Fixes BUG-2050 and BUG-2031. Ships in weeks 13–20, sooner if the pilot hits +25%.
 - **B3 Shift Handoff Wizard.** Handoff is the second-biggest time gap (+6.8 min). Dispatcher data is our dependency. It is a Fill-In by the rule, and we keep it in Next on purpose.
 - **B6 Driver Alerts fake door (small test).** A button that counts taps. Nothing is built. It sits off the finish-a-stop screen. A tap shows interest, not proof it helps, so we follow up with drivers.
 
@@ -95,7 +95,7 @@ Work is grouped by theme, so every item says which outcome it moves.
 
 | Theme | Items | Lane |
 |---|---|---|
-| Finish fast | B11a, B1 (B5 waits in Later) | Now |
+| Finish fast | B11a now, B1 next (B5 waits in Later) | Now, then Next |
 | Never lose the route | B11b | Next |
 | Dispatcher in sync | B3 (B6 deferred) | Next |
 | Learn cheaply | B6 fake door | Next |

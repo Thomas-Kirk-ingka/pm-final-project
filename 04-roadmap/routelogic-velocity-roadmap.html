@@ -117,7 +117,7 @@ body.v-matrix #matrix{display:grid;grid-template-columns:1fr 380px;gap:24px;alig
  <div class="anchor"><b>Persona</b>Driver on a long route. 40+ stops, weak or no signal.</div>
  <div class="anchor"><b>Primary metric</b>Stops finished in-app with checks complete, +25% (proposed).</div>
  <div class="anchor"><b>Guardrail</b>Core Dispatch CSAT not below 4.3 drivers / 4.1 coordinators. Compliance and proof records stay complete.</div>
- <div class="anchor"><b>Pilot</b>2 engineers + 1 designer + 1 CS lead, 4 weeks, 3 accounts (proposed).</div>
+ <div class="anchor"><b>Pilot</b>2 engineers + 1 designer + 1 CS lead. 4 weeks to build, then an 8-week pilot with 3 accounts (proposed).</div>
 </div>
 
 <div class="mix">
@@ -184,7 +184,7 @@ body.v-matrix #matrix{display:grid;grid-template-columns:1fr 380px;gap:24px;alig
  <aside class="side">
   <h3>What each corner means</h3>
   <ul class="guide">
-   <li><span class="q qw">Quick Win</span><span><b>Now:</b> build first. High value, low effort.</span></li>
+   <li><span class="q qw">Quick Win</span><span><b>Now:</b> build first. High value, low effort. B1 is the exception: built during the pilot, switched on after the A/B test.</span></li>
    <li><span class="q mp">Major Project</span><span><b>Next:</b> the big bets. B11 is one, so we cut it into two slices and start slice 1 now.</span></li>
    <li><span class="q fi">Fill-In</span><span><b>Later:</b> spare capacity. B3 is the exception, kept in Next on purpose.</span></li>
    <li><span class="q ts">Time Sinker</span><span><b>Defer or kill.</b> Low value, high effort.</span></li>
@@ -194,35 +194,35 @@ body.v-matrix #matrix{display:grid;grid-template-columns:1fr 380px;gap:24px;alig
  </aside>
 </section>
 
-<div class="foot"><b>Last reviewed: 2 December 2026 &middot; Next review: after pilot week 4.</b> Scores are proposed. The 25% target and the in-app baseline are proposed and not yet validated. Changes vs the AI baseline: B1 effort 3 to 2, B3 value 2 to 3, B6 value 3 to 2. The B6 fake door is a small test: it counts taps on an entry point and builds nothing. A tap shows interest, not proof it helps, so it needs a follow-up with drivers. Figures and BUG-/UXR- IDs come from this repo.</div>
+<div class="foot"><b>Last reviewed: 2 December 2026 &middot; Next review: after the week-8 read.</b> Scores are proposed. The 25% target and the in-app baseline are proposed and not yet validated. Changes vs the AI baseline: B1 effort 3 to 2, B3 value 2 to 3, B6 value 3 to 2. The B6 fake door is a small test: it counts taps on an entry point and builds nothing. A tap shows interest, not proof it helps, so it needs a follow-up with drivers. Figures and BUG-/UXR- IDs come from this repo.</div>
 
 <script>
 var Q=function(v,e){if(v==null)return["te","Test"];return v>=4?(e<=2?["qw","Quick Win"]:["mp","Major Project"]):(e<=2?["fi","Fill-In"]:["ts","Time Sinker"])};
 var ACT={qw:"Now: build first",mp:"Next: the big bets",fi:"Later: spare capacity",ts:"Defer or kill",te:"A small test, not a build"};
 var LN={now:"Now",next:"Next",later:"Later",no:"Not doing"};
 var D=[
-{id:"B11a",s:"One-tap finish",name:"One-Tap Finish a Stop, first slice",lane:"now",th:"Finish fast",v:5,e:4,w:"Weeks 1-4, pilot with 3 accounts",
+{id:"B11a",s:"One-tap finish",name:"One-Tap Finish a Stop, first slice",lane:"now",th:"Finish fast",v:5,e:4,w:"4 weeks to build, then the 8-week pilot with 3 accounts",
  why:"One tap saves delivered, proof photo and required checks together. No signal? It is saved on the phone and sent later, photo included (BUG-2061). Replaces 3 taps across 3 screens (BUG-2055).",
  mv:"Stops finished in-app with checks complete (primary metric).",
  note:"V5/E4 is for the whole feature. The first slice is scoped to fit the pilot.",
  ev:"BUG-2055 and UXR-01: marking delivered takes 3 taps across 3 screens. 5 of 7 drivers keep a paper manifest (UXR-06).",ai:"No change. AI said V5/E4."},
-{id:"B1",s:"Compliance checklist",name:"One-Click Compliance Checklist",lane:"now",th:"Finish fast",v:4,e:2,w:"Weeks 1-4, pilot with 3 accounts",
+{id:"B1",s:"Compliance checklist",name:"One-Click Compliance Checklist",lane:"next",th:"Finish fast",v:4,e:2,w:"After the week-8 read",
  why:"The checklist exists. Drivers use it daily (64%) but rate it 2.8. Pre-filling a form is smaller than a new flow.",
  mv:"The checks-complete half of the primary metric.",
- note:"If capacity is tight, B1 moves to Next first.",
+ note:"A Quick Win, but it waits so the A/B test changes one thing (Module 5). Built during the pilot. Pre-fill never confirms a check for the driver.",
  ev:"Compliance checklist: 64% of drivers use it, CSAT 2.8 (M3 data).",ai:"Effort 3 to 2 (Major Project became Quick Win). It is a pre-fill on a checklist drivers already use."},
-{id:"B11b",s:"Offline list + crash fix",name:"One-Tap Finish a Stop, second slice: offline stop list + crash fix",lane:"next",th:"Never lose the route",v:5,e:4,w:"Weeks 5-8",
+{id:"B11b",s:"Offline list + crash fix",name:"One-Tap Finish a Stop, second slice: offline stop list + crash fix",lane:"next",th:"Never lose the route",v:5,e:4,w:"After the week-8 read. Ships in weeks 13-20, sooner if the pilot hits +25%",
  why:"Fixes BUG-2050 (offline does not cache the stop list) and BUG-2031 (crash at 40+ stops).",
  mv:"Stops finished in-app: fewer reasons to go back to paper.",
  note:"",
  ev:"BUG-2050, BUG-2031. 5 of 7 drivers keep paper because the app is not dependable on the route.",ai:"No change. AI said V5/E4. We cut the feature into two slices."},
-{id:"B3",s:"Shift handoff",name:"Shift Handoff Wizard",lane:"next",th:"Dispatcher in sync",v:3,e:2,w:"Weeks 5-8",
+{id:"B3",s:"Shift handoff",name:"Shift Handoff Wizard",lane:"next",th:"Dispatcher in sync",v:3,e:2,w:"After the week-8 read",
  why:"Handoff is the second-biggest time gap (11.3 vs 4.5 min, +6.8). The funnel drops 48% to 31% there.",
  mv:"Dispatcher data, the dependency for our bet. It does not move the driver metric, so it is not a 5.",
  note:"Fill-In by the rule. Kept in Next on purpose: dispatcher data is the dependency.",
  ev:"Handoff takes 11.3 vs 4.5 min (+6.8). The funnel drops from 48% to 31% (M3 data).",ai:"Value 2 to 3. Easy to miss if you only look at the driver."},
-{id:"B6 test",s:"B6 fake door",name:"Driver Alerts fake door",lane:"next",th:"Learn cheaply",v:null,e:null,w:"Weeks 5-8, small test",
- why:"A small entry point that counts taps. No alert feature is built. It sits off the finish-a-stop screen, so it can't touch the pilot metric.",
+{id:"B6 test",s:"B6 fake door",name:"Driver Alerts fake door",lane:"next",th:"Learn cheaply",v:null,e:null,w:"After the week-8 read, small test",
+ why:"A small entry point that counts taps. No alert feature is built. It sits off the finish-a-stop screen, so it can't touch the primary metric.",
  mv:"Learning only. It moves no metric.",
  note:"A tap shows interest, not proof it helps. Follow up with drivers.",
  ev:"The measured pain is dispatcher-side reassignment lag (BUG-2044). The test tells us if drivers want alerts at all.",ai:"New item. Not scored, because it is a test, not a build."},
@@ -272,9 +272,9 @@ function card(d){var sc=d.v==null?'<em>Not scored</em>':'<em>Value '+d.v+'</em><
 function by(l,g){return D.filter(function(d){return d.lane==l&&(!g||d.grp==g)})}
 var lanes=document.getElementById('lanes');
 lanes.innerHTML=
- '<div class="lane now" data-lane="now"><h2>Now</h2><span class="when">Weeks 1-4 &middot; pilot, 3 accounts</span>'+by("now").map(card).join('')+'</div>'+
- '<div class="lane next" data-lane="next"><h2>Next</h2><span class="when">Weeks 5-8</span>'+by("next").map(card).join('')+'</div>'+
- '<div class="lane later" data-lane="later"><h2>Later</h2><span class="when">After the 8-week decision</span><div class="sub">'+
+ '<div class="lane now" data-lane="now"><h2>Now</h2><span class="when">4-week build &middot; 8-week pilot, 3 accounts</span>'+by("now").map(card).join('')+'</div>'+
+ '<div class="lane next" data-lane="next"><h2>Next</h2><span class="when">After the week-8 read</span>'+by("next").map(card).join('')+'</div>'+
+ '<div class="lane later" data-lane="later"><h2>Later</h2><span class="when">After the week-20 review</span><div class="sub">'+
   '<div class="gh" data-grp="spare"><h3>Spare capacity (Fill-Ins)</h3><small>Cheap, not strategic. We pick them up when there is room.</small>'+by("later","spare").map(card).join('')+'</div>'+
   '<div class="gh" data-grp="deferred"><h3>Deferred (Time Sinkers)</h3><small>Low value for high effort. We defer them, or kill them.</small>'+by("later","deferred").map(card).join('')+'</div></div></div>';
 var nd=by("no");document.getElementById('nd1').innerHTML=card(nd[0]);document.getElementById('nd2').innerHTML=card(nd[1]);
