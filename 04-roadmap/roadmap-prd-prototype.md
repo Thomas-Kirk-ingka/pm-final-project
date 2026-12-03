@@ -2,7 +2,7 @@
 
 ## Your strategic anchors
 - **Persona (M2), who are you solving for?:** A delivery driver on a long route of 40+ stops, often with weak or no signal. They want to finish each stop quickly and never lose the route.
-- **Primary success metric (M3), your leading indicator:** Stops finished in-app with checks complete: +25% vs the pilot baseline (proposed).
+- **Primary success metric (M3), your leading indicator:** Stops finished in-app with checks complete: 12.5 points above group A, the drivers who keep today's flow (about +25%, proposed).
 - **Moment of misery (M2), the specific friction blocking the goal:** Finishing a stop takes too many slow, fragile steps. Marking delivered takes 3 taps across 3 screens (BUG-2055), and the app crashes at 40+ stops (BUG-2031). Offline doesn't cache the stop list (BUG-2050). So 5 of 7 drivers keep a paper manifest and text the dispatcher (UXR-06).
 - **Guardrail metric (M3), what must not drop or break:** Core Dispatch CSAT must not drop below 4.3 (drivers) and 4.1 (coordinators). Compliance and proof records must stay complete.
 
@@ -44,14 +44,12 @@
 
 ## Generate your interactive roadmap
 - **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:**
-  - **B11a: One-Tap Finish a Stop, first slice.** One tap saves delivered, proof photo and required checks together. It replaces 3 taps across 3 screens (BUG-2055) and moves the primary metric directly. It's also the feature I'll prototype in Lab 2.
-  - **B1: One-Click Compliance Checklist.** It pre-fills the checklist drivers use daily (64%) but rate 2.8. It's a Quick Win, but it moves to Next. Pre-filled checks would be a second change during the A/B test (Module 5). So we build it during the pilot and switch it on after the week-8 read.
+  - **One item, on purpose: B11a One-Tap Finish a Stop, first slice.** One tap saves delivered, proof photo and required checks together. It replaces 3 taps across 3 screens (BUG-2055) and moves the primary metric directly. It's the feature I prototyped in Lab 2.
+  - **Why not 2 to 3 quick wins?** My only Quick Win is B1, the checklist pre-fill. It waits in Next, so the A/B test (Module 5) changes one thing. We build it during the pilot and switch it on after the week-8 read.
 - **What I cut, and the “no” I’m protecting the scope from:** Not doing: B4 Mobile-First Coordinator Dashboard and B8 Fleet Analytics Manager View. The Fill-Ins (B5, B7, B10) are not cut. They wait in Later as spare capacity. The "no" I'm protecting the scope from is desk and Sales features. They don't help a driver finish a stop faster, and every one we add delays the one-tap stop, which has 4 weeks and 2 engineers to ship. Managers already rate Reporting 4.5, so B8 is not rebuilt. I keep Reporting and hide it by role.
 - **Prototype/roadmap screenshot link (paste into your deliverables):** https://github.com/Thomas-Kirk-ingka/pm-final-project/blob/main/04-roadmap/routelogic-velocity-roadmap.png
 
 ## Roadmap
-
-![Roadmap](routelogic-velocity-roadmap.png)
 
 The HTML version is clickable. It has Team, Leader and Matrix views, plus lane, theme and search filters. Click a card for its evidence.
 
@@ -65,9 +63,10 @@ The HTML version is clickable. It has Team, Leader and Matrix views, plus lane, 
 
 **Next** (built during the pilot, switched on after the week-8 read)
 - **B1 One-Click Compliance Checklist.** Drivers use it daily (64%) but rate it 2.8. A pre-fill is a small change. It waits so the A/B test changes one thing. Pre-fill never confirms a check for the driver.
-- **B11b One-Tap Finish a Stop (second slice: offline stop list + crash fix).** Fixes BUG-2050 and BUG-2031. Ships in weeks 13–20, sooner if the pilot hits +25%.
+- **B11b One-Tap Finish a Stop (second slice: offline stop list + crash fix).** Fixes BUG-2050 and BUG-2031. It's the biggest build (effort 4), so it's built during the pilot and ships in weeks 13–20, sooner if the pilot passes. It ships whatever the week-8 result: a crash fix helps every driver.
 - **B3 Shift Handoff Wizard.** Handoff is the second-biggest time gap (+6.8 min). Dispatcher data is our dependency. It is a Fill-In by the rule, and we keep it in Next on purpose.
 - **B6 Driver Alerts fake door (small test).** A button that counts taps. Nothing is built. It sits off the finish-a-stop screen. A tap shows interest, not proof it helps, so we follow up with drivers.
+- **Build order during the pilot:** B1 first. It's small, so it's ready after the week-8 read. Then B11b, the big one. B3 and the fake door fit in around them.
 
 **Later: spare capacity (Fill-Ins)**
 - **B5 Step Progress Indicator.** Cheap, but it does not make finishing faster. Fold it into B11 when there is room.
@@ -85,7 +84,7 @@ The HTML version is clickable. It has Team, Leader and Matrix views, plus lane, 
 
 ## High-level product roadmap
 
-![Roadmap, team view](routelogic-velocity-roadmap.png)
+![Roadmap, leader view](routelogic-velocity-roadmap-leader.png)
 
 ![Effort vs value matrix](routelogic-velocity-matrix.png)
 
@@ -111,7 +110,7 @@ The full simplified PRD is in [`prd-and-prototype.md`](prd-and-prototype.md). Th
 - **Vision:** Finish a stop in one tap, even on a long route with weak signal.
 - **Press release:** Drivers finish a stop with one tap. Proof and required checks are included. If the phone has no signal, the stop is kept and sent later.
 - **Must-have:** one screen and one confirm for delivered, proof photo and required checks.
-- **Smart behaviours:** a missing photo or check blocks the finish. No signal? The stop is saved on the phone, marked "waiting to send", and sends by itself. Undo lasts 5 seconds.
+- **Smart behaviours:** a missing photo or check blocks the finish. No signal? The stop is saved on the phone, marked "waiting to send", and sends by itself. Undo lasts 5 seconds, switched on after the A/B test.
 - **Not now:** offline stop list and crash fix (B11b), alerts, reports.
 
 ## Wireframes / prototype

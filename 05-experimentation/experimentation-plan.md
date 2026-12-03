@@ -45,6 +45,7 @@ We read the result once, on the last day of week 8. No one looks at the primary 
 - **Iterate** if B is 5 to 12.5 points ahead, with the guardrails holding. Keep B on in the pilot accounts, ride along with two drivers, fix the top issues, and run the test again.
 - **Kill** if B is less than 5 points ahead, or behind, or a guardrail breaks. Don't roll out. Go back to the problem.
 - A record lost or sent twice pauses the test the same day. It restarts only after a fix, and the paused days don't count.
+- **Why the ship bar is 12.5 points:** We only roll out a clear win. The test is sized to spot 12.5 points, so a real 12.5-point lift clears the bar about half the time. A smaller win that's still significant (about 9 points or more with 247 drivers per group) lands in iterate, not kill. We accept that trade, because a second test costs less than rolling out a weak change.
 
 ## Also measured, not part of the decision
 - **Speed:** median seconds from tapping "Finish stop" to the saved tick, A against B. This is the moment of misery itself (BUG-2055).

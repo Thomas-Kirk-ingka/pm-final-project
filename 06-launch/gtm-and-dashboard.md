@@ -20,7 +20,7 @@
 
 ## Enablement & Assets
 - **Customer Success:** a before-and-after one-pager (3 screens become 1 screen and 1 confirm), a 2-minute demo recorded from the prototype, a rollout checklist for each depot, and a talk track for the largest account.
-- **Support:** answers to "Why can't I finish?", "What does Waiting to send mean?", "How do I undo?" and "Partial delivery?", plus how to escalate a record that's lost or sent twice.
+- **Support:** answers to "Why can't I finish?", "What does Waiting to send mean?", "How do I undo?" (from week 9, when Undo is switched on) and "Partial delivery?", plus how to escalate a record that's lost or sent twice.
 - **Dispatchers:** a 5-minute briefing card and a note explaining "Pending sync".
 - **Account manager:** a renewal one-pager once real pilot results exist.
 - **Drivers at Phase 2 accounts:** a 60-second video of a pilot driver.
@@ -36,9 +36,10 @@
   - Account manager: renewal talk with the largest account.
   - Budget: no paid media. Costs extra: CS time to brief every account after the pilot (the pilot team covers only 3), the demo video and the pilot-driver video. Gaps: there's no in-app help today (BUG-2090), so the tip needs engineering time that competes with B11a. If it doesn't fit, we show the tip once and lean on the briefing card. The renewal case study waits for week-8 results.
 - **Timeline:** All weeks are proposed.
+  - Before week 1: a 4-week build of B11a by 2 engineers, 1 designer and 1 CS lead. The weeks below count from the pilot start.
   - Phase 1, beta (weeks 1–8): 3 pilot accounts, including the largest one. Week 1: flag off, we measure the baseline. From week 2, every pilot driver gets the phone save, and a random half get the new button (the A/B test in Module 5). We pick champions, and the support answers go live. Go/no-go at week 8.
   - Phase 2, launch (weeks 9–12), only if the pilot passes: roll out one account at a time, with a CS briefing first and the in-app tip on day one.
-  - Phase 3, post-launch (weeks 13–20): weekly metric review and support ticket themes, and B11b ships as a quiet release. Decide at week 20.
+  - Phase 3, post-launch (weeks 13–20): weekly metric review and support ticket themes, and B11b ships as a quiet release, whatever the week-8 result. Decide at week 20.
 
 ## Success Metrics
 - **Metrics:** All targets are proposed.
@@ -51,11 +52,11 @@
   - Use 4 weeks later below half of first-week users: it's slower or less trusted on a real route than in the demo. Ride along with two drivers before changing anything.
   - In the weekly CS check-in, dispatchers say they still phone drivers to confirm stops: the board isn't trusted yet (BUG-2072). Take it to the roadmap review.
   - Any record lost or sent twice: pause the rollout the same day.
-- **Likely post-launch decision:** Iterate. A first slice rarely hits +25% straight away.
-  - Iterate at +10% to +25% with the guardrails holding.
-  - Double down at +25% or more: roll out to everyone and pull B11b forward.
+- **Likely post-launch decision:** Iterate. A first slice rarely hits 12.5 points straight away.
+  - Iterate at 5 to 12.5 points (about +10% to +25%) with the guardrails holding.
+  - Double down at 12.5 points or more: roll out to everyone and pull B11b forward.
   - Pivot if in-app use rises but minutes lost (31 a day today, re-measured at week 8) don't fall.
-  - Deprioritise if the rise is under 10% by week 8, or a guardrail breaks.
+  - Deprioritise under 5 points by week 8, or if a guardrail breaks.
 
 ## Go-to-market summary
 

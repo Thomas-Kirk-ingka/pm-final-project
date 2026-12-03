@@ -115,7 +115,7 @@ body.v-matrix #matrix{display:grid;grid-template-columns:1fr 380px;gap:24px;alig
 
 <div class="anchors">
  <div class="anchor"><b>Persona</b>Driver on a long route. 40+ stops, weak or no signal.</div>
- <div class="anchor"><b>Primary metric</b>Stops finished in-app with checks complete, +25% (proposed).</div>
+ <div class="anchor"><b>Primary metric</b>Stops finished in-app with checks complete, 12.5 points above group A (about +25%, proposed).</div>
  <div class="anchor"><b>Guardrail</b>Core Dispatch CSAT not below 4.3 drivers / 4.1 coordinators. Compliance and proof records stay complete.</div>
  <div class="anchor"><b>Pilot</b>2 engineers + 1 designer + 1 CS lead. 4 weeks to build, then an 8-week pilot with 3 accounts (proposed).</div>
 </div>
@@ -211,10 +211,10 @@ var D=[
  mv:"The checks-complete half of the primary metric.",
  note:"A Quick Win, but it waits so the A/B test changes one thing (Module 5). Built during the pilot. Pre-fill never confirms a check for the driver.",
  ev:"Compliance checklist: 64% of drivers use it, CSAT 2.8 (M3 data).",ai:"Effort 3 to 2 (Major Project became Quick Win). It is a pre-fill on a checklist drivers already use."},
-{id:"B11b",s:"Offline list + crash fix",name:"One-Tap Finish a Stop, second slice: offline stop list + crash fix",lane:"next",th:"Never lose the route",v:5,e:4,w:"After the week-8 read. Ships in weeks 13-20, sooner if the pilot hits +25%",
+{id:"B11b",s:"Offline list + crash fix",name:"One-Tap Finish a Stop, second slice: offline stop list + crash fix",lane:"next",th:"Never lose the route",v:5,e:4,w:"Built during the pilot. Ships in weeks 13-20, sooner if the pilot passes, whatever the week-8 result",
  why:"Fixes BUG-2050 (offline does not cache the stop list) and BUG-2031 (crash at 40+ stops).",
  mv:"Stops finished in-app: fewer reasons to go back to paper.",
- note:"",
+ note:"The biggest build (effort 4). Build order during the pilot: B1 first, then B11b. B3 and the fake door fit in around them. It ships whatever the week-8 result.",
  ev:"BUG-2050, BUG-2031. 5 of 7 drivers keep paper because the app is not dependable on the route.",ai:"No change. AI said V5/E4. We cut the feature into two slices."},
 {id:"B3",s:"Shift handoff",name:"Shift Handoff Wizard",lane:"next",th:"Dispatcher in sync",v:3,e:2,w:"After the week-8 read",
  why:"Handoff is the second-biggest time gap (11.3 vs 4.5 min, +6.8). The funnel drops 48% to 31% there.",
