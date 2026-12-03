@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RouteLogic Velocity: leadership deck</title>
+<style>
+:root{--blue:#0058A3;--blue-d:#003F75;--yellow:#FFDB00;--ink:#1D1D1F;--mute:#515154;--line:#D2D2D7;--bg:#F5F5F7;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#E8E8ED;font-family:-apple-system,"SF Pro Display","Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:#fff;overflow:hidden;box-shadow:0 10px 60px rgba(0,0,0,.12)}
+.slide{position:absolute;inset:0;padding:96px 120px 90px;background:#fff;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s}
+.slide.alt{background:var(--bg)}
+.slide.s2,.slide.s4,.slide.s6,.slide.s10,.slide.s11{display:flex;flex-direction:column}
+.slide.s2>h2+*,.slide.s4>h2+*,.slide.s6>h2+*,.slide.s10>h2+*,.slide.s11>h2+*{margin-top:auto!important}
+.slide.s2::after,.slide.s4::after,.slide.s6::after,.slide.s10::after,.slide.s11::after{content:"";margin-top:auto;height:0}
+.s2>.row{zoom:1.27}.chip{white-space:nowrap}.s11>.tlx{height:170px}.s11>.ch .card{padding-top:52px;padding-bottom:52px}.s11>.b11{margin-top:22px!important}.tl div{white-space:nowrap;padding:0 12px}.s4>.grid,.s4>.paper{zoom:1.22}.s6>.row{zoom:1.12}.s6>.hint{zoom:1.12}
+.tlx b{white-space:nowrap}
+.slide.blue{background:var(--blue);color:#fff}
+.slide.active{opacity:1;visibility:visible;transition:opacity .4s var(--ease)}
+.kicker{font-size:28px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:22px}
+.blue .kicker{color:var(--yellow)}
+h2{font-size:68px;line-height:1.08;font-weight:800;letter-spacing:-.02em;max-width:1560px}
+.mk{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);padding:0 .08em}
+.lede{font-size:36px;line-height:1.35;color:var(--mute);margin-top:22px;max-width:1500px}
+.foot{position:absolute;left:120px;bottom:34px;font-size:22px;color:var(--mute)}
+.blue .foot{color:#DCE8F5}
+.rise{opacity:0;transform:translateY(34px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--d,0)*1ms)}
+.slide.in .rise{opacity:1;transform:none}
+.big{font-weight:800;letter-spacing:-.03em;line-height:1}
+.card{background:#fff;border-radius:28px;padding:36px 40px;box-shadow:0 2px 0 rgba(0,0,0,.03),0 0 0 1px rgba(0,0,0,.06)}
+.alt .card{box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.chip{display:inline-block;font-size:24px;font-weight:700;padding:6px 18px;border-radius:99px;background:var(--yellow);color:var(--ink)}
+.chip.b{background:var(--blue);color:#fff}
+.chip.g{background:#E8E8ED;color:var(--ink)}
+.bar{height:26px;border-radius:13px;background:#E8E8ED;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:13px;background:var(--blue);transition:width 1s var(--ease) .25s}
+.bar>i.g{background:#A1A1A6}
+.slide.in .bar>i{width:var(--w)}
+
+/* s1 & s12 */
+.s1{display:flex;flex-direction:column;justify-content:center}
+.s1 .t{font-size:196px;margin:10px 0 36px}
+.s1 .tag{font-size:60px;font-weight:700}
+.s1 .tag b{background:var(--yellow);color:var(--ink);padding:0 .2em;border-radius:10px}
+.s1 .by{font-size:36px;margin-top:70px;line-height:1.5}
+.s1 .by span{display:block;color:#DCE8F5;font-size:30px}
+.dot{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--yellow);margin-right:18px;vertical-align:middle}
+
+/* s2 */
+.s2 .row{display:flex;gap:56px;margin-top:44px;align-items:stretch}
+.s2 .l{flex:1.1}
+.s2 .l p{font-size:40px;line-height:1.3;margin-bottom:26px}
+.s2 .l strong{font-weight:800}
+.team{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.team .chip{font-size:30px;padding:10px 24px}
+.s2 .r{flex:1}
+.tl{display:flex;height:112px;border-radius:24px;overflow:hidden;margin-top:12px;font-size:32px;font-weight:700}
+.tl div{display:flex;align-items:center;justify-content:center;transform-origin:left;transition:transform .8s var(--ease) .3s;transform:scaleX(0)}
+.slide.in .tl div{transform:none}
+.tl .b1{flex:4;background:var(--yellow);color:var(--ink)}
+.tl .b2{flex:8;background:var(--blue);color:#fff}
+.tlbl{display:flex;margin-top:14px;font-size:26px;color:var(--mute)}
+.tlbl span:nth-child(1){flex:4}.tlbl span:nth-child(2){flex:8;text-align:right;color:var(--ink);font-weight:700}
+.s2 .fail{margin-top:34px;font-size:30px;line-height:1.4;padding:26px 32px;background:var(--bg);border-radius:24px}
+.s2 .fail b{display:block;margin-bottom:6px}
+
+/* s3 */
+.s3 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px}
+.s3 .card{padding:44px 44px 40px;min-height:470px}
+.s3 .num{font-size:190px;color:var(--blue)}
+.s3 .num small{font-size:80px;color:var(--ink);margin-left:6px}
+.s3 .what{font-size:36px;font-weight:700;margin:22px 0 10px}
+.s3 .was{font-size:30px;color:var(--mute)}
+.s3 .comp{margin-top:36px;font-size:38px;font-weight:700}
+
+/* s4 */
+.s4 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px}
+.s4 .card{min-height:350px;padding:34px 32px}
+.s4 .id{font-size:24px;font-weight:700;color:var(--blue);letter-spacing:.04em}
+.s4 .h{font-size:60px;font-weight:800;letter-spacing:-.02em;margin:10px 0 12px;line-height:1.05}
+.s4 .p{font-size:30px;line-height:1.3;color:var(--mute)}
+.paper{display:flex;align-items:center;gap:40px;margin-top:40px;background:#fff;border-radius:28px;padding:30px 44px}
+.paper .dots{display:flex;gap:16px}
+.paper .dots i{width:52px;height:52px;border-radius:50%;background:#D2D2D7;transform:scale(.4);transition:transform .5s var(--ease),background .3s;transition-delay:calc(.5s + var(--k)*120ms)}
+.slide.in .paper .dots i{transform:none}
+.slide.in .paper .dots i.on{background:var(--yellow);box-shadow:0 0 0 3px var(--ink) inset}
+.paper p{font-size:38px;font-weight:700;line-height:1.25}
+
+/* s5 */
+.s5 .row{display:flex;gap:80px;margin-top:40px}
+.s5 .bars{flex:1.5}
+.brow{display:grid;grid-template-columns:420px 1fr 100px;align-items:center;gap:24px;margin-bottom:26px}
+.brow .n{font-size:34px;font-weight:600}
+.brow .v{font-size:36px;font-weight:800;text-align:right}
+.brow.off .n,.brow.off .v{color:var(--mute)}
+.s5 .sep{font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:30px 0 20px}
+.s5 .side{flex:1;display:flex;flex-direction:column;gap:30px}
+.s5 .core .num{font-size:200px;color:var(--blue)}
+.s5 .core p{font-size:34px;line-height:1.3;margin-top:10px}
+.s5 .q{font-size:46px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+
+/* s6 */
+.s6 .row{display:flex;gap:44px;margin-top:40px}
+.flist{flex:1;display:flex;flex-direction:column;gap:12px}
+.fb{display:grid;grid-template-columns:1fr 100px;align-items:center;text-align:left;background:#fff;border:3px solid transparent;border-radius:20px;padding:18px 28px;font-size:34px;font-weight:700;box-shadow:0 0 0 1px rgba(0,0,0,.06);transition:border-color .2s,transform .2s}
+.fb:hover{transform:translateX(6px)}
+.fb.sel{border-color:var(--blue);background:#EAF3FB}
+.fb span{text-align:right;color:var(--blue)}
+.fdet{flex:1.1;background:#fff;border-radius:28px;padding:44px 52px;box-shadow:0 0 0 1px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.fdet .nm{font-size:56px;font-weight:800;letter-spacing:-.02em}
+.fdet dl{margin-top:26px}
+.fdet dt{font-size:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:20px}
+.fdet dd{font-size:36px;line-height:1.25;margin-top:6px}
+.fdet .call{margin-top:auto;padding-top:20px}
+.s6 .hint{font-size:26px;color:var(--mute);margin-top:22px}
+
+/* s7 */
+.s7 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:36px}
+.s7 .card{padding:34px 38px;min-height:480px}
+.s7 .card.v{background:var(--blue);color:#fff}
+.s7 .card h3{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-.01em;margin:12px 0 22px}
+.s7 .card .lbl{font-size:22px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:20px}
+.s7 .card.v .lbl{color:var(--yellow)}
+.s7 .card p{font-size:28px;line-height:1.28;margin-top:6px}
+.s7 .card.v .chip{background:var(--yellow)}
+.s7 .strip{margin-top:22px;font-size:34px;font-weight:700}
+
+/* s8 */
+.s8 .row{display:flex;gap:40px;margin-top:20px;align-items:flex-start}
+.s8 .col{flex:1}
+.s8 .lab{font-size:30px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px;color:var(--mute)}
+.s8 .col.after .lab{color:var(--blue)}
+.phones{display:flex;gap:22px;align-items:center}
+.ph{width:236px;height:470px;border-radius:38px;background:var(--ink);padding:9px;flex:none}
+.ph.lg{width:304px;height:604px;border-radius:46px;padding:10px}
+.scr{width:100%;height:100%;border-radius:30px;background:#fff;padding:20px 16px;overflow:hidden;position:relative;font-size:15px}
+.lg .scr{border-radius:38px;padding:30px 22px;font-size:19px}
+.scr .tt{font-weight:800;font-size:1.25em;margin-bottom:12px}
+.scr .ln{height:12px;border-radius:6px;background:#E8E8ED;margin:10px 0}
+.scr .ln.s{width:60%}
+.scr .bt{position:absolute;left:16px;right:16px;bottom:20px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05em}
+.lg .scr .bt{left:22px;right:22px;bottom:26px;height:60px;border-radius:18px}
+.scr .tap{position:absolute;right:20px;top:20px;background:var(--yellow);color:var(--ink);font-weight:800;border-radius:99px;padding:3px 12px;font-size:.95em}
+.scr .ck{display:flex;align-items:center;gap:10px;font-weight:600;margin:14px 0}
+.scr .ck i{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;flex:none}
+.scr .sv{margin-top:22px;background:#FFF8C2;border-radius:12px;padding:10px 12px;font-size:.95em;font-weight:600}
+.arr{font-size:44px;color:#A1A1A6}
+.cap{font-size:30px;line-height:1.3;margin-top:18px;max-width:760px}
+.cap b{font-weight:800}
+.try{margin-top:20px;font-size:32px;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:99px;padding:18px 40px}
+.try:hover{background:var(--blue-d)}
+
+/* s9 */
+.s9 .lanes{display:grid;grid-template-columns:1fr 1.6fr 1.3fr 1fr;gap:24px;margin-top:28px}
+.lane{background:#fff;border-radius:26px;padding:22px 26px;box-shadow:0 0 0 1px rgba(0,0,0,.06);min-height:500px}
+.lane.now{background:var(--blue);color:#fff}
+.lane h3{font-size:44px;font-weight:800;letter-spacing:-.01em}
+.lane .sub{font-size:24px;color:var(--mute);margin:4px 0 20px;line-height:1.25}
+.lane.now .sub{color:#DCE8F5}
+.it{font-size:26px;line-height:1.18;margin-bottom:11px}
+.it b{font-weight:800}
+.it em{font-style:normal;color:var(--mute);display:block;font-size:22px}
+.lane.now .it em{color:#DCE8F5}
+.lane .small{font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
+.split{margin-top:20px}
+.split .sbar{display:flex;height:66px;border-radius:18px;overflow:hidden;font-size:28px;font-weight:700}
+.split .sbar div{display:flex;align-items:center;padding-left:22px;transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease) .4s;white-space:nowrap}
+.slide.in .split .sbar div{transform:none}
+.split .a{flex:70;background:var(--blue);color:#fff}.split .b{flex:20;background:var(--yellow)}.split .c{flex:10;background:#D2D2D7;padding-left:10px!important}
+.split .lg{font-size:24px;color:var(--mute);margin-top:10px}
+
+/* s10 */
+.s10 .row{display:flex;gap:64px;margin-top:36px}
+.s10 .l{flex:1}
+.s10 .l p{font-size:34px;line-height:1.32;margin-bottom:20px}
+.s10 .l .ab{background:#fff;border-radius:24px;padding:26px 32px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.s10 .l .ab b{color:var(--blue)}
+.facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
+.s10 .r{flex:1.25;background:#fff;border-radius:30px;padding:36px 44px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.s10 .q{font-size:32px;font-weight:700}
+.s10 .val{font-size:120px;font-weight:800;letter-spacing:-.03em;color:var(--blue);margin:6px 0 4px}
+.s10 .val small{font-size:40px;color:var(--ink);margin-left:12px;letter-spacing:0;font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:6px 0 0}
+.scale{display:flex;justify-content:space-between;font-size:24px;color:var(--mute);margin-bottom:22px}
+.verd{display:grid;grid-template-columns:5fr 7.5fr 7.5fr;gap:14px}
+.vd{border-radius:20px;padding:20px 22px;background:var(--bg);color:var(--mute);border:4px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.vd b{display:block;font-size:44px;font-weight:800;color:inherit}
+.vd span{font-size:24px;display:block}
+.vd.on{color:var(--ink);background:var(--yellow);border-color:var(--ink);transform:translateY(-4px)}
+.vd.on.ship{background:var(--blue);color:#fff;border-color:var(--blue)}
+.gr{display:flex;align-items:center;gap:16px;font-size:28px;margin-top:22px;cursor:pointer}
+.gr input{width:30px;height:30px;accent-color:var(--blue)}
+
+/* s11 */
+.s11 .tlx{display:flex;gap:6px;margin-top:44px;height:128px}
+.tlx>div{display:flex;flex-direction:column;justify-content:center;padding:0 26px;border-radius:20px;font-size:28px;line-height:1.2;transform-origin:left;transform:scaleX(0);transition:transform .8s var(--ease);transition-delay:calc(.2s + var(--k)*180ms)}
+.slide.in .tlx>div{transform:none}
+.tlx b{font-size:34px;font-weight:800;display:block}
+.tlx .t1{flex:3.6;background:var(--yellow)}
+.tlx .t2{flex:7.6;background:var(--blue);color:#fff}
+.tlx .t3{flex:5.4;background:#fff;box-shadow:0 0 0 3px var(--blue) inset}
+.tlx .t4{flex:7.4;background:#E8E8ED}
+.s11 .b11{margin-top:14px;font-size:28px;display:flex;justify-content:flex-end}
+.s11 .b11 span{width:calc(8/24*100% - 3px);padding:10px 18px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:26px;text-align:center}
+.s11 .ch{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+.s11 .ch .card{padding:30px 34px}
+.s11 .ch .n{font-size:24px;font-weight:700;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+.s11 .ch h3{font-size:40px;font-weight:800;margin:6px 0 10px;line-height:1.1}
+.s11 .ch p{font-size:28px;line-height:1.3;color:var(--mute)}
+.s11 .nt{font-size:24px;color:var(--mute);margin-top:18px}
+
+/* s12 */
+.s12 h2{max-width:1500px}
+.s12 ol{list-style:none;margin-top:40px;display:grid;gap:14px}
+.s12 li{display:flex;align-items:center;gap:30px;font-size:42px;font-weight:700;line-height:1.15;padding:14px 0;border-bottom:2px solid rgba(255,255,255,.22)}
+.s12 li i{font-style:normal;flex:none;width:62px;height:62px;border-radius:50%;background:var(--yellow);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800}
+.s12 li span{font-weight:400;color:#DCE8F5;font-size:32px;display:block;margin-top:4px}
+.s12 .ask{position:absolute;left:120px;right:120px;bottom:90px;font-size:44px;font-weight:800;line-height:1.2}
+.s12 .ask mark{background:var(--yellow);color:var(--ink);padding:0 .15em;border-radius:8px}
+
+/* chrome */
+#prog{position:fixed;left:0;top:0;height:6px;width:0;background:var(--blue);z-index:50;transition:width .4s var(--ease)}
+#ctr{position:fixed;right:16px;bottom:12px;z-index:50;font-size:15px;font-weight:600;background:rgba(255,255,255,.88);color:var(--ink);padding:5px 12px;border-radius:99px;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:50;font-size:14px;color:#6E6E73;background:rgba(255,255,255,.88);padding:5px 12px;border-radius:99px}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(29,29,31,.96);color:#fff;padding:22px 40px 26px;font-size:21px;line-height:1.45;display:none;max-height:42vh;overflow:auto}
+#notes.on{display:block}
+#notes small{display:block;color:#A1A1A6;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
+#ov{position:fixed;inset:0;z-index:70;background:rgba(245,245,247,.97);display:none;overflow:auto;padding:48px}
+#ov.on{display:block}
+#ov h1{font-size:26px;font-weight:800;margin-bottom:24px}
+#ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.ovc{text-align:left;background:#fff;border:3px solid transparent;border-radius:16px;padding:18px 18px 20px;box-shadow:0 0 0 1px rgba(0,0,0,.08);min-height:150px;display:flex;flex-direction:column;gap:10px}
+.ovc:hover,.ovc.cur{border-color:var(--blue)}
+.ovc.dk{background:var(--blue);color:#fff}
+.ovc b{font-size:13px;letter-spacing:.12em;color:var(--blue)}
+.ovc.dk b{color:var(--yellow)}
+.ovc span{font-size:17px;font-weight:700;line-height:1.25}
+#pro{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
+#pro.on{display:flex}
+#pro .bx{width:min(94vw,520px);height:min(94vh,980px);background:#fff;border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+#pro header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700}
+#pro header a{color:var(--blue);font-weight:600;text-decoration:none;margin-left:auto}
+#pro header button{border:0;background:var(--ink);color:#fff;border-radius:99px;padding:6px 16px;font-weight:700}
+#pro .fr{position:relative;flex:1;background:var(--bg)}
+#pro .fb2{position:absolute;inset:0;padding:30px;font-size:18px;line-height:1.4;color:var(--mute);display:flex;align-items:center;text-align:center}
+#pro iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+
+@media (prefers-reduced-motion:reduce){
+ .rise,.slide,.slide.active,.bar>i,.tl div,.tlx>div,.split .sbar div,.paper .dots i,#prog,.vd{transition:none!important}
+ .rise{opacity:1;transform:none}.bar>i{width:var(--w)}.tl div,.tlx>div,.split .sbar div{transform:none}.paper .dots i{transform:none}
+}
+@page{size:1920px 1080px;margin:0}
+@media print{
+ html,body{overflow:visible;height:auto;background:#fff}
+ #stage{position:static;transform:none!important;width:1920px;height:auto;box-shadow:none;overflow:visible}
+ .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;break-after:page;page-break-after:always;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .rise{opacity:1!important;transform:none!important}
+ .bar>i{width:var(--w)!important}.tl div,.tlx>div,.split .sbar div,.paper .dots i{transform:none!important}
+ #prog,#ctr,#hint,#notes,#ov,#pro{display:none!important}
+ .notes{display:none}
+}
+.notes{display:none}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide blue s1" data-title="RouteLogic Velocity: Start. Deliver. Next stop.">
+ <div class="kicker rise" style="--d:0">A product case</div>
+ <div class="big t rise" style="--d:80">RouteLogic Velocity</div>
+ <div class="tag rise" style="--d:160">Start. Deliver. Next stop. <b>Finish a stop in one tap.</b></div>
+ <div class="by rise" style="--d:260">Thomas Kirk<span>A product case from my Product School PM certification</span></div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">Hi, and thanks for your time. This is a product case from my Product School PM certification, so the company and the data are the course's, not a real one. I'll show one small bet, why it matters now, and how we would know if it works. It takes about ten minutes.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide s2" data-title="We ask for a small team and 12 weeks to find out if one tap works.">
+ <div class="kicker rise" style="--d:0">The ask, up front</div>
+ <h2 class="rise" style="--d:60">We ask for a small team and <span class="mk">12 weeks</span> to find out if one tap works.</h2>
+ <div class="row">
+  <div class="l rise" style="--d:160">
+   <p><strong>The bet: One-Tap Finish a Stop (B11a).</strong> Delivered, proof photo and required checks on one screen, with one confirm.</p>
+   <p>No signal? It's saved on the phone and sends later.</p>
+   <div class="team"><span class="chip">2 engineers</span><span class="chip">1 designer</span><span class="chip">1 CS lead</span></div>
+  </div>
+  <div class="r rise" style="--d:260">
+   <div class="tl"><div class="b1">4 weeks to build</div><div class="b2">8-week pilot, 3 accounts</div></div>
+   <div class="tlbl"><span>Build</span><span>Go / no-go at week 8</span></div>
+   <div class="fail"><b>If it doesn't work</b>We've spent 12 weeks of a small team, and nothing on paid media. The kill rule stops it at week 8. The crash fix (B11b) ships either way.</div>
+  </div>
+ </div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">Here's the ask first. Four people for four weeks to build one thing, then an eight-week pilot, which is a small real-world trial, with three accounts including our largest. At week eight you get a clear go or no-go. And if it doesn't work, the cost is small and the crash fix ships anyway.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide alt s3" data-title="Our largest account is trialling a leaner competitor, so the time is now.">
+ <div class="kicker rise" style="--d:0">Why now</div>
+ <h2 class="rise" style="--d:60">Our largest account is trialling a leaner competitor, so <span class="mk">the time is now.</span></h2>
+ <div class="grid">
+  <div class="card rise" style="--d:160"><div class="big num"><span data-count="4">4</span><small>of 5</small></div><div class="what">accounts now cite complexity as a reason to leave</div><div class="was">Up from 1 of 8</div></div>
+  <div class="card rise" style="--d:260"><div class="big num" style="font-size:150px;padding:20px 0 20px">+18 → <span style="color:var(--ink)">−12</span></div><div class="what">Coordinator NPS</div><div class="was">The score fell from +18 to −12</div></div>
+  <div class="card rise" style="--d:360"><div class="big num"><span data-count="31">31</span><small>min</small></div><div class="what">lost to workarounds, per day</div><div class="was">Up from about 9</div></div>
+ </div>
+ <div class="comp rise" style="--d:460">One enterprise account is already looking at an alternative.</div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">Why now? Four of five accounts now say complexity is a reason to leave. Two years ago it was one of eight. Coordinators are less happy too, and the time people lose to workarounds has more than tripled. And our largest account is already trying a leaner competitor.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide s4" data-title="At stop 40, the app slows a driver down, so drivers reach for paper.">
+ <div class="kicker rise" style="--d:0">The moment of misery</div>
+ <h2 class="rise" style="--d:60">At stop 40, the app slows a driver down, so <span class="mk">drivers reach for paper.</span></h2>
+ <div class="grid">
+  <div class="card rise" style="--d:150"><div class="id">BUG-2055</div><div class="h">3 taps</div><div class="p">across 3 screens to mark one stop delivered</div></div>
+  <div class="card rise" style="--d:230"><div class="id">BUG-2031</div><div class="h">Crash</div><div class="p">on long routes of about 40+ stops. The rest of the route is lost.</div></div>
+  <div class="card rise" style="--d:310"><div class="id">BUG-2050</div><div class="h">No list</div><div class="p">Offline mode doesn't keep the stop list</div></div>
+  <div class="card rise" style="--d:390"><div class="id">BUG-2061</div><div class="h">~35%</div><div class="p">of proof photos fail to upload, without telling the driver</div></div>
+ </div>
+ <div class="paper rise" style="--d:470"><div class="dots"><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><i class="on" style="--k:3"></i><i class="on" style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></div><p>5 of 7 drivers keep a paper manifest and text the dispatcher (UXR-06).</p></div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">Picture a driver at stop forty, with weak signal. Finishing one stop takes three taps across three screens. The app can crash on long routes, offline mode doesn't keep the stop list, and about a third of photos fail without a warning. So five of seven drivers carry paper. That's not a habit problem, it's the sensible thing to do.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide alt s5" data-title="The data proved my first story wrong: drivers use three features a lot, and like them.">
+ <div class="kicker rise" style="--d:0">The aha</div>
+ <h2 class="rise" style="--d:60">The data proved my first story wrong. Drivers use <span class="mk">three features a lot.</span></h2>
+ <div class="row">
+  <div class="bars rise" style="--d:160">
+   <div class="sep" style="margin-top:0">Drivers use these a lot</div>
+   <div class="brow"><div class="n">Live Dispatch Board</div><div class="bar"><i style="--w:88%"></i></div><div class="v"><span data-count="88">88</span>%</div></div>
+   <div class="brow"><div class="n">Route Optimizer</div><div class="bar"><i style="--w:72%"></i></div><div class="v"><span data-count="72">72</span>%</div></div>
+   <div class="brow"><div class="n">Compliance Checklist <span class="chip" style="font-size:20px;padding:2px 12px">rated 2.8</span></div><div class="bar"><i style="--w:64%"></i></div><div class="v"><span data-count="64">64</span>%</div></div>
+   <div class="sep">Hardly used by drivers</div>
+   <div class="brow off"><div class="n">Scheduling</div><div class="bar"><i class="g" style="--w:15%"></i></div><div class="v">15%</div></div>
+   <div class="brow off"><div class="n">AI ETAs</div><div class="bar"><i class="g" style="--w:11%"></i></div><div class="v">11%</div></div>
+   <div class="brow off"><div class="n">Reporting</div><div class="bar"><i class="g" style="--w:3%"></i></div><div class="v">3%</div></div>
+  </div>
+  <div class="side">
+   <div class="card core rise" style="--d:280"><div class="big num"><span data-count="4.3" data-dec="1">4.3</span></div><p>How drivers rate the core app (Core Dispatch satisfaction). They like it.</p></div>
+   <div class="q rise" style="--d:380">The pain isn't too many features. It's the few must-do steps around each stop. <span class="mk">Velocity strips steps, not features.</span></div>
+  </div>
+ </div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">I started with a simple story: drivers are buried under features. The data said no. Drivers use three features a lot, and they rate the core app 4.3. The one weak spot is the compliance checklist: used a lot, rated 2.8. So the pain is the steps around each stop, not the number of features. That changed the whole bet.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide s6" data-title="We keep every tool and hide the ones a driver doesn't need.">
+ <div class="kicker rise" style="--d:0">Essential or noise?</div>
+ <h2 class="rise" style="--d:60">We keep every tool, and <span class="mk">hide by role</span> instead of deleting.</h2>
+ <div class="row rise" style="--d:160" data-nonav>
+  <div class="flist" id="flist"></div>
+  <div class="fdet" id="fdet"></div>
+ </div>
+ <div class="hint">Click a feature. Hiding by role isn't part of this pilot. We test it with admin users first.</div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">Click through the list. Three tools are essential for drivers, so we keep them up front. Scheduling and Reporting matter a lot to coordinators and managers, so we keep them for those people and hide them from drivers. AI ETAs is noise for now. Nothing gets deleted, and we would test any hiding with admin users first.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide alt s7" data-title="Our real competitor is paper, so we win on dependability, not on features.">
+ <div class="kicker rise" style="--d:0">The real competitor</div>
+ <h2 class="rise" style="--d:60">Our real competitor is paper, so we win on <span class="mk">dependability.</span></h2>
+ <div class="grid">
+  <div class="card rise" style="--d:150"><span class="chip g">Today's workaround</span><h3>Paper manifest + texts to the dispatcher</h3>
+   <div class="lbl">Why drivers love it</div><p>Works with no signal. Never crashes. The driver is in control.</p>
+   <div class="lbl">Where it breaks</div><p>Everything is written twice. The dispatcher's board runs late (BUG-2072). Nothing lands in the system.</p></div>
+  <div class="card rise" style="--d:250"><span class="chip g">Today's backup</span><h3>WhatsApp group and route screenshots</h3>
+   <div class="lbl">Why drivers love it</div><p>Quick. Already on every phone. A screenshot keeps the route visible offline.</p>
+   <div class="lbl">Where it breaks</div><p>Nothing is recorded in RouteLogic. A screenshot goes stale when the route changes (BUG-2044).</p></div>
+  <div class="card v rise" style="--d:350"><span class="chip">Velocity (hypothesis)</span><h3>One tap finishes the stop</h3>
+   <div class="lbl">What changes</div><p>Delivered, proof and checks together. The route is saved on the phone.</p>
+   <div class="lbl">The goal</div><p>The workaround is no longer needed. To prove in a pilot.</p></div>
+ </div>
+ <div class="strip rise" style="--d:450">Paper never crashes. So the app has to be <span class="mk">more dependable than paper</span>, not richer.</div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">Our real competitor isn't another app, it's paper and a text message. Paper works with no signal and never crashes, and that's why drivers keep it. But it means everything is written twice and the dispatcher sees it late. So we don't need to out-feature paper. We need to be more dependable than paper.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide s8" data-title="One screen and one confirm replace three taps across three screens.">
+ <div class="kicker rise" style="--d:0">The bet</div>
+ <h2 class="rise" style="--d:60">One screen and one confirm replace <span class="mk">three taps across three screens.</span></h2>
+ <div class="row">
+  <div class="col rise" style="--d:160">
+   <div class="lab">Today</div>
+   <div class="phones">
+    <div class="ph"><div class="scr"><div class="tap">Tap 1</div><div class="tt">Stop 41</div><div class="ln"></div><div class="ln s"></div><div class="bt">Delivered</div></div></div>
+    <span class="arr">›</span>
+    <div class="ph"><div class="scr"><div class="tap">Tap 2</div><div class="tt">Screen 2</div><div class="ln"></div><div class="ln s"></div><div class="bt">Next</div></div></div>
+    <span class="arr">›</span>
+    <div class="ph"><div class="scr"><div class="tap">Tap 3</div><div class="tt">Screen 3</div><div class="ln"></div><div class="ln s"></div><div class="bt">Confirm</div></div></div>
+   </div>
+   <div class="cap"><b>3 taps across 3 screens</b> (BUG-2055). Screens here are illustrative.</div>
+  </div>
+  <div class="col after rise" style="--d:300;flex:0 0 auto">
+   <div class="lab">With Velocity</div>
+   <div class="phones">
+    <div class="ph lg"><div class="scr"><div class="tt">Finish stop 41</div>
+     <div class="ck"><i>✓</i>Delivered</div><div class="ck"><i>✓</i>Proof photo</div><div class="ck"><i>✓</i>Required checks</div>
+     <div class="sv">No signal? Saved on the phone. Sends later.</div>
+     <div class="bt">✓ Finish stop</div></div></div>
+    <div style="max-width:440px"><div class="cap" style="margin-top:0"><b>1 screen, 1 confirm.</b> A missing photo or check blocks the finish.</div><button class="try" id="tryBtn" data-nonav>Try the live prototype</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">Here's the bet, side by side. Today, finishing a stop is three taps across three screens. With Velocity it's one screen: delivered, proof photo and required checks, then one confirm. If there's no signal, the stop is kept on the phone and sends by itself later. You can try the real prototype with the button.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide alt s9" data-title="Now has one item on purpose, so the team can finish it in four weeks.">
+ <div class="kicker rise" style="--d:0">The roadmap</div>
+ <h2 class="rise" style="--d:60">Now has one item, on purpose, so the team can <span class="mk">finish it.</span></h2>
+ <div class="lanes">
+  <div class="lane now rise" style="--d:140"><h3>Now</h3><div class="sub">4 weeks to build, then the 8-week pilot</div>
+   <div class="it"><b>B11a One-Tap Finish a Stop</b><em>First slice. Replaces 3 taps across 3 screens.</em></div></div>
+  <div class="lane rise" style="--d:220"><h3>Next</h3><div class="sub">Built during the pilot, switched on after the week-8 read</div>
+   <div class="it"><b>B1</b> One-Click Compliance Checklist</div>
+   <div class="it"><b>B11b</b> Offline stop list + crash fix<em>Ships whatever the week-8 result</em></div>
+   <div class="it"><b>B3</b> Shift Handoff Wizard</div>
+   <div class="it"><b>B6</b> Driver Alerts fake-door test<em>A button that counts taps. Nothing built.</em></div></div>
+  <div class="lane rise" style="--d:300"><h3>Later</h3><div class="sub">When there's room</div>
+   <div class="small">Spare capacity</div>
+   <div class="it"><b>B5</b> Step Progress Indicator</div><div class="it"><b>B7</b> Contextual AI ETA Display</div><div class="it"><b>B10</b> In-App Coordinator Training</div>
+   <div class="small">Deferred</div>
+   <div class="it"><b>B6</b> Driver Alert Notifications</div><div class="it"><b>B9</b> Compliance Audit Trail Export</div><div class="it"><b>B2</b> Smart Daily Report Auto-Fill</div></div>
+  <div class="lane rise" style="--d:380"><h3>Not doing</h3><div class="sub">The no we protect</div>
+   <div class="it"><b>B4</b> Mobile-First Coordinator Dashboard<em>A coordinator tool. It doesn't help a driver finish a stop.</em></div>
+   <div class="it"><b>B8</b> Fleet Analytics Manager View<em>Managers already rate Reporting 4.5. Reporting stays, hidden by role.</em></div></div>
+ </div>
+ <div class="split rise" style="--d:460"><div class="sbar"><div class="a">70% core</div><div class="b">20% adjacent</div><div class="c">10%</div></div><div class="lg">Proposed split of the work: about 70% core, 20% adjacent, 10% explore.</div></div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">This is the roadmap in four lanes. Now has one item on purpose, because a small team with four weeks needs to finish one thing. Next holds the work we build during the pilot. Later waits for room, and Not doing is the no we protect. The 70, 20, 10 split is a proposal.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide s10" data-title="We wrote the decision rule before the data, so nobody can bend it.">
+ <div class="kicker rise" style="--d:0">How we'll know</div>
+ <h2 class="rise" style="--d:60">We wrote the rule <span class="mk">before the data</span>, so nobody can bend it.</h2>
+ <div class="row">
+  <div class="l rise" style="--d:150">
+   <div class="ab"><p style="margin:0"><b>An A/B test</b> means half the drivers get the new button and half keep today's screens. Then we compare.</p></div>
+   <p style="margin-top:26px"><b>247 drivers per group.</b> We read the result once, at week 8.</p>
+   <p>Two guardrails must hold:</p>
+   <div class="facts"><span class="chip">Core Dispatch CSAT ≥ 4.3 drivers / 4.1 coordinators</span><span class="chip">Zero records lost or sent twice</span></div>
+  </div>
+  <div class="r rise" style="--d:250" data-nonav>
+   <div class="q">Drag the result: how many points ahead is group B?</div>
+   <div class="val"><span id="sv">12.5</span><small>points (proposed rule)</small></div>
+   <input type="range" id="sl" min="0" max="20" step="0.5" value="12.5" aria-label="Points ahead of group A">
+   <div class="scale"><span>0</span><span>5</span><span>12.5</span><span>20</span></div>
+   <div class="verd"><div class="vd" id="vk"><b>Kill</b><span>under 5</span></div><div class="vd" id="vi"><b>Iterate</b><span>5 to 12.5</span></div><div class="vd" id="vs"><b>Ship</b><span>12.5 or more</span></div></div>
+   <label class="gr"><input type="checkbox" id="gc"> A guardrail breaks (that means kill)</label>
+  </div>
+ </div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">This is how we will know. The only A/B test in the plan: half the drivers get the new button, half keep today's screens. We write down what we'll do for every result before we start. Drag the slider. Under five points we stop, between five and twelve and a half we improve it, and twelve and a half or more we roll it out. If a guardrail breaks, we stop. All thresholds are proposed.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide alt s11" data-title="We launch small and quiet, and let drivers show drivers.">
+ <div class="kicker rise" style="--d:0">The launch</div>
+ <h2 class="rise" style="--d:60">We launch small and quiet, and let <span class="mk">drivers show drivers.</span></h2>
+ <div class="tlx">
+  <div class="t1" style="--k:0"><b>Build</b>4 weeks</div>
+  <div class="t2" style="--k:1"><b>Pilot, weeks 1–8</b>3 accounts. Go / no-go at week 8</div>
+  <div class="t3" style="--k:2"><b>Roll out, weeks 9–12</b>Only if it passes</div>
+  <div class="t4" style="--k:3"><b>Post-launch, weeks 13–20</b>Weekly review. Decide at week 20</div>
+ </div>
+ <div class="b11 rise" style="--d:300"><span>B11b offline list + crash fix ships here, whatever the week-8 result</span></div>
+ <div class="ch">
+  <div class="card rise" style="--d:380"><div class="n">Channel 1</div><h3>In-app tip</h3><p>Shown right when a driver first sees "Finish stop".</p></div>
+  <div class="card rise" style="--d:460"><div class="n">Channel 2</div><h3>CS-led briefing</h3><p>Operations leads and dispatchers hear it from a person, not release notes.</p></div>
+  <div class="card rise" style="--d:540"><div class="n">Channel 3</div><h3>Pilot-driver champions</h3><p>A colleague who used it with no signal is more believable than we are.</p></div>
+ </div>
+ <div class="nt">Medium-sized, targeted launch. No paid media. All weeks are proposed.</div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">The launch is small and quiet on purpose. Drivers already open the app every shift, so we don't need paid media. We use three channels: a tip inside the app, a briefing from Customer Success, and pilot drivers who show other drivers. The crash fix ships in weeks thirteen to twenty, whatever the pilot says.</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide blue s12" data-title="What this means for how we work.">
+ <div class="kicker rise" style="--d:0">What this means for how we work</div>
+ <h2 class="rise" style="--d:60">Five habits from this case that we can use anywhere.</h2>
+ <ol>
+  <li class="rise" style="--d:140"><i>1</i><div>Start at the moment of use.</div></li>
+  <li class="rise" style="--d:200"><i>2</i><div>The status quo is the real competitor.</div></li>
+  <li class="rise" style="--d:260"><i>3</i><div>Strip steps, not features. Hide by role, don't delete.</div></li>
+  <li class="rise" style="--d:320"><i>4</i><div>Change one thing per test.</div></li>
+  <li class="rise" style="--d:380"><i>5</i><div>Write the ship, iterate or kill rule before the data.</div></li>
+ </ol>
+ <div class="ask rise" style="--d:480">The ask: <mark>2 engineers, 1 designer, 1 CS lead. 12 weeks.</mark> One tap.</div>
+ <div class="foot">Course case · figures from the RouteLogic case data</div>
+ <aside class="notes">Beyond this one product, five habits are worth keeping. Start where the work really happens. Remember that the status quo is the real competitor. Strip steps, not features. Change one thing per test. And write the decision rule before the data arrives. So the ask is simple: a small team, twelve weeks, one tap.</aside>
+</section>
+
+</div>
+
+<div id="hint">← → to move · O overview · N notes · F full screen</div>
+<div id="ctr">1 / 12</div>
+<div id="notes"><small>Speaker notes</small><div id="nt"></div></div>
+<div id="ov"><h1>All slides · click one to jump · Esc to close</h1><div id="ovg"></div></div>
+<div id="pro"><div class="bx"><header><span>Live prototype (4 invented stops, not real data)</span><a id="proa" href="https://thomas-kirk-ingka.github.io/pm-final-project/04-roadmap/prototype/one-tap-finish-prototype.html" target="_blank" rel="noopener">Open in a new tab</a><button id="proc">Close</button></header>
+ <div class="fr"><div class="fb2" id="profb">The live prototype needs an internet connection. You're offline, so it can't load here. Open it later from the link above.</div><iframe id="prof" title="One-tap finish prototype"></iframe></div></div></div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var stage=$('#stage'),slides=$$('.slide'),N=slides.length,cur=0;
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var PROTO='https://thomas-kirk-ingka.github.io/pm-final-project/04-roadmap/prototype/one-tap-finish-prototype.html';
+
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+(-960*s)+'px,'+(-540*s)+'px) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+function countUp(el){
+  var end=parseFloat(el.getAttribute('data-count')),dec=+el.getAttribute('data-dec')||0;
+  if(reduce){el.textContent=end.toFixed(dec);return}
+  var t0=null;el.textContent=(0).toFixed(dec);
+  function f(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);el.textContent=(end*e).toFixed(dec);if(p<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+}
+function go(i,noHash){
+  i=Math.max(0,Math.min(N-1,i));
+  slides.forEach(function(s,k){s.classList.toggle('active',k===i);if(k!==i)s.classList.remove('in')});
+  cur=i;var s=slides[i];
+  void s.offsetWidth;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('in');$$('[data-count]',s).forEach(countUp)})});
+  $('#prog').style.width=((i+1)/N*100)+'%';
+  $('#ctr').textContent=(i+1)+' / '+N;
+  $('#nt').innerHTML=$('.notes',s).innerHTML;
+  if(!noHash&&location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
+  $$('.ovc').forEach(function(c,k){c.classList.toggle('cur',k===i)});
+}
+function fromHash(){var n=parseInt(location.hash.slice(1),10);go(isNaN(n)?0:n-1,true)}
+addEventListener('hashchange',fromHash);
+
+// overview
+$('#ovg').innerHTML=slides.map(function(s,k){var d=s.classList.contains('blue');return '<button class="ovc'+(d?' dk':'')+'" data-k="'+k+'"><b>'+(k+1)+'</b><span>'+s.querySelector('h2,.big.t').textContent.replace(/\s+/g,' ').trim()+'</span></button>'}).join('');
+$('#ovg').addEventListener('click',function(e){var b=e.target.closest('.ovc');if(b){go(+b.getAttribute('data-k'));toggleOv(false)}});
+function toggleOv(on){$('#ov').classList.toggle('on',on===undefined?!$('#ov').classList.contains('on'):on)}
+
+// prototype overlay
+function openPro(){var f=$('#prof');$('#pro').classList.add('on');$('#profb').style.display=navigator.onLine===false?'flex':'flex';if(!f.src||f.src==='about:blank'||f.getAttribute('src')===null){if(navigator.onLine!==false)f.src=PROTO}f.style.display=navigator.onLine===false?'none':'block'}
+function closePro(){$('#pro').classList.remove('on')}
+$('#tryBtn').addEventListener('click',function(e){e.stopPropagation();openPro()});
+$('#proc').addEventListener('click',closePro);
+$('#pro').addEventListener('click',function(e){if(e.target===this)closePro()});
+
+// notes / fullscreen
+function toggleNotes(){$('#notes').classList.toggle('on')}
+function fs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+
+// keys
+addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var k=e.key,t=e.target;
+  if(k==='Escape'){if($('#pro').classList.contains('on'))closePro();else toggleOv(false);return}
+  if($('#pro').classList.contains('on'))return;
+  if($('#ov').classList.contains('on')){if(k==='o'||k==='O')toggleOv(false);return}
+  if(t&&t.type==='range'&&(k==='ArrowLeft'||k==='ArrowRight'||k==='Home'||k==='End'||k==='PageUp'||k==='PageDown'))return;
+  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!(t&&t.tagName==='BUTTON'))){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home'){e.preventDefault();go(0)}
+  else if(k==='End'){e.preventDefault();go(N-1)}
+  else if(k==='o'||k==='O')toggleOv(true);
+  else if(k==='n'||k==='N')toggleNotes();
+  else if(k==='f'||k==='F')fs();
+});
+// click and swipe
+stage.addEventListener('click',function(e){
+  if(e.target.closest('button,a,input,label,[data-nonav]'))return;
+  var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+  if(x>0.7)go(cur+1);else if(x<0.3)go(cur-1);
+});
+var sx=null,sy=null;
+addEventListener('touchstart',function(e){if(e.target.closest('[data-nonav],#pro,#ov'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1))},{passive:true});
+
+// slide 6: feature audit
+var F=[
+ ['Live Dispatch Board','88%','Drivers and dispatchers','Essential. Keep it up front.','b'],
+ ['Route Optimizer','72%','Drivers','Essential. Keep it up front.','b'],
+ ['Compliance Checklist','64%','Drivers, and the enterprise buyer','Essential, but slow. Fix it (B11a now, B1 next). Drivers rate it 2.8.','b'],
+ ['Scheduling','15%','Coordinators (42% use it)','Keep it for coordinators. Hide it from drivers.','y'],
+ ['AI ETAs','11%','Not clear yet','Noise for now. It waits in Later (B7).','g'],
+ ['Reporting','3%','Managers (86% use it, rated 4.5)','Keep it for managers. Hide it from drivers.','y']];
+var fl=$('#flist');
+fl.innerHTML=F.map(function(f,i){return '<button class="fb" data-i="'+i+'">'+f[0]+'<span>'+f[1]+'</span></button>'}).join('');
+function showF(i){var f=F[i];$$('.fb',fl).forEach(function(b,k){b.classList.toggle('sel',k===i)});
+ var lab={b:'Keep up front',y:'Keep for that role',g:'Noise for now'}[f[4]];
+ $('#fdet').innerHTML='<div class="nm">'+f[0]+'</div><dl><dt>Drivers use it</dt><dd>'+f[1]+'</dd><dt>Who it\'s really for</dt><dd>'+f[2]+'</dd></dl><div class="call"><dt style="font-size:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:10px">The call</dt><span class="chip '+(f[4]==='b'?'b':f[4]==='g'?'g':'')+'" style="font-size:28px">'+lab+'</span><dd style="margin-top:12px">'+f[3]+'</dd></div>'}
+fl.addEventListener('click',function(e){var b=e.target.closest('.fb');if(b)showF(+b.getAttribute('data-i'))});
+showF(0);
+
+// slide 10: slider
+var sl=$('#sl'),gc=$('#gc');
+function verdict(){var v=parseFloat(sl.value);$('#sv').textContent=v%1?v.toFixed(1):v.toFixed(1);
+ var kill=gc.checked||v<5,ship=!kill&&v>=12.5,it=!kill&&!ship;
+ $('#vk').classList.toggle('on',kill);$('#vi').classList.toggle('on',it);$('#vs').classList.toggle('on',ship);$('#vs').classList.toggle('ship',ship)}
+sl.addEventListener('input',verdict);gc.addEventListener('change',verdict);verdict();
+
+if(location.hash)fromHash();else go(0);
+})();
+</script>
+</body>
+</html>
